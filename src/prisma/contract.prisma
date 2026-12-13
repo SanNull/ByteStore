@@ -31,7 +31,7 @@ model Compra {
 }
 
 model Conta {
-  id Int @id @default(autoincrement())
+  id     String @id @onCreate(cuid(2))
   userId String
   tipo String
   provedor String
