@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'adb9dd28c36353a241aafce06526896ee911e2239400bcf77659fd6701f89bcb'>;
+  StorageHashBase<'20e5ff8cf8fead4cfbec9945e9c916108d9b3783e0f6112a89118d8eb01854f3'>;
 export type ExecutionHash =
   ExecutionHashBase<'0b2f91d47bbc9c1c93c2626d20467b498610382ffe922c9dd897ce53e51701f5'>;
 export type ProfileHash =
@@ -354,7 +354,6 @@ export namespace Models {
     emailVerificado: FieldOutputTypes['public']['Usuario']['emailVerificado'];
     id: FieldOutputTypes['public']['Usuario']['id'];
     nome: FieldOutputTypes['public']['Usuario']['nome'];
-    senha: FieldOutputTypes['public']['Usuario']['senha'];
     compras: public_Compra[];
     contas: public_Conta[];
     sessoes: public_Sessao[];
@@ -708,12 +707,6 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly senha: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
               };
               primaryKey: { readonly columns: readonly ['id'] };
               uniques: readonly [{ readonly columns: readonly ['email'] }];
@@ -1014,10 +1007,6 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly senha: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
             };
             readonly relations: {
               readonly compras: {
@@ -1064,7 +1053,6 @@ type ContractBase = Omit<
                 readonly emailVerificado: { readonly column: 'emailVerificado' };
                 readonly id: { readonly column: 'id' };
                 readonly nome: { readonly column: 'nome' };
-                readonly senha: { readonly column: 'senha' };
               };
             };
           };

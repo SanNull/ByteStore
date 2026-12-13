@@ -4,7 +4,6 @@ model Usuario {
   id        String @id @onCreate(cuid(2))
   email     String   @unique
   emailVerificado DateTime?
-  senha     String
   nome      String
   criadoEm DateTime @default(now()) @onCreate(now())
   admin Bool @default(false)
