@@ -129,7 +129,7 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -471,13 +471,6 @@
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
-              },
-              "senha": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
               }
             },
             "relations": {
@@ -546,9 +539,6 @@
                 },
                 "nome": {
                   "column": "nome"
-                },
-                "senha": {
-                  "column": "senha"
                 }
               },
               "namespaceId": "public",
@@ -661,12 +651,8 @@
                   "nullable": true
                 },
                 "id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "default": {
-                    "expression": "autoincrement()",
-                    "kind": "function"
-                  },
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "idToken": {
@@ -926,11 +912,6 @@
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
-                },
-                "senha": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
                 }
               },
               "foreignKeys": [],
@@ -954,12 +935,23 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "adb9dd28c36353a241aafce06526896ee911e2239400bcf77659fd6701f89bcb"
+    "storageHash": "52013a94d8fcd6987b9781958b1c8125fb034178f8a30da0875fd079c28f9d21"
   },
   "execution": {
-    "executionHash": "0b2f91d47bbc9c1c93c2626d20467b498610382ffe922c9dd897ce53e51701f5",
+    "executionHash": "2e27bcb585121707d80969a20df29adc7bebade731bd073cc5751f1eaee7c5c6",
     "mutations": {
       "defaults": [
+        {
+          "onCreate": {
+            "id": "cuid2",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "Conta",
+            "field": "id",
+            "namespace": "public"
+          }
+        },
         {
           "onCreate": {
             "id": "cuid2",

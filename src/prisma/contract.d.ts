@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'adb9dd28c36353a241aafce06526896ee911e2239400bcf77659fd6701f89bcb'>;
+  StorageHashBase<'52013a94d8fcd6987b9781958b1c8125fb034178f8a30da0875fd079c28f9d21'>;
 export type ExecutionHash =
-  ExecutionHashBase<'0b2f91d47bbc9c1c93c2626d20467b498610382ffe922c9dd897ce53e51701f5'>;
+  ExecutionHashBase<'2e27bcb585121707d80969a20df29adc7bebade731bd073cc5751f1eaee7c5c6'>;
 export type ProfileHash =
   ProfileHashBase<'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'>;
 
@@ -354,7 +354,6 @@ export namespace Models {
     emailVerificado: FieldOutputTypes['public']['Usuario']['emailVerificado'];
     id: FieldOutputTypes['public']['Usuario']['id'];
     nome: FieldOutputTypes['public']['Usuario']['nome'];
-    senha: FieldOutputTypes['public']['Usuario']['senha'];
     compras: public_Compra[];
     contas: public_Conta[];
     sessoes: public_Sessao[];
@@ -473,13 +472,9 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly id: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
                   readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'function';
-                    readonly expression: 'autoincrement()';
-                  };
                   readonly many: false;
                 };
                 readonly idToken: {
@@ -708,12 +703,6 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly senha: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
               };
               primaryKey: { readonly columns: readonly ['id'] };
               uniques: readonly [{ readonly columns: readonly ['email'] }];
@@ -805,7 +794,7 @@ type ContractBase = Omit<
               };
               readonly id: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly idToken: {
                 readonly nullable: true;
@@ -1014,10 +1003,6 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly senha: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
             };
             readonly relations: {
               readonly compras: {
@@ -1064,7 +1049,6 @@ type ContractBase = Omit<
                 readonly emailVerificado: { readonly column: 'emailVerificado' };
                 readonly id: { readonly column: 'id' };
                 readonly nome: { readonly column: 'nome' };
-                readonly senha: { readonly column: 'senha' };
               };
             };
           };
@@ -1099,6 +1083,14 @@ type ContractBase = Omit<
     readonly executionHash: ExecutionHash;
     readonly mutations: {
       readonly defaults: readonly [
+        {
+          readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'Conta';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
         {
           readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
           readonly ref: {

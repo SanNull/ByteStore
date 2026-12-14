@@ -3,12 +3,11 @@ import { db } from "../prisma/db";
 
 export function UsuarioCrud(){
 
-    async function addUsuario(usuario: Pick<IUsuario, "nome" | "email" | "senha">){
+    async function addUsuario(usuario: Pick<IUsuario, "nome" | "email">){
         try{
             const criado = await db.orm.public.Usuario.create({
                 nome: usuario.nome,
-                email: usuario.email,
-                senha: usuario.senha
+                email: usuario.email
             })
             
         }
@@ -20,8 +19,7 @@ export function UsuarioCrud(){
     async function updateUsuario(dados: IUsuario){
         const updatedUsuario = await db.orm.public.Usuario.where((user) => user.id.eq(dados.id)).update({
             nome: dados.nome,
-            email: dados.email,
-            senha: dados.senha,
+            email: dados.email
         })
         return updatedUsuario
     }
@@ -38,11 +36,10 @@ export function UsuarioCrud(){
         }
     }
 
-    async function getUsuario(dados: Pick<IUsuario, "email" | "senha">){
+    async function getUsuario(dados: Pick<IUsuario, "email">){
         try{
             const resultado = await db.orm.public.Usuario.where({
                 email: dados.email,
-                senha: dados.senha
             }).first()
 
             if (resultado == null){
