@@ -2,7 +2,7 @@ export interface IUsuario {
     id: string,
     nome: string,
     email: string,
-    senha: string,
+    emailVerificado: Date | null
     admin: boolean
     criadoEm: Date
 }
