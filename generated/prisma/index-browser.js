@@ -137,7 +137,7 @@ exports.Prisma.JogoScalarFieldEnum = {
 
 exports.Prisma.CategoriaScalarFieldEnum = {
   id: 'id',
-  categoria: 'categoria'
+  nome: 'nome'
 };
 
 exports.Prisma.CategoriaEmJogosScalarFieldEnum = {

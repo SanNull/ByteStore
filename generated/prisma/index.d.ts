@@ -3819,17 +3819,17 @@ export namespace Prisma {
 
   export type CategoriaMinAggregateOutputType = {
     id: number | null
-    categoria: string | null
+    nome: string | null
   }
 
   export type CategoriaMaxAggregateOutputType = {
     id: number | null
-    categoria: string | null
+    nome: string | null
   }
 
   export type CategoriaCountAggregateOutputType = {
     id: number
-    categoria: number
+    nome: number
     _all: number
   }
 
@@ -3844,17 +3844,17 @@ export namespace Prisma {
 
   export type CategoriaMinAggregateInputType = {
     id?: true
-    categoria?: true
+    nome?: true
   }
 
   export type CategoriaMaxAggregateInputType = {
     id?: true
-    categoria?: true
+    nome?: true
   }
 
   export type CategoriaCountAggregateInputType = {
     id?: true
-    categoria?: true
+    nome?: true
     _all?: true
   }
 
@@ -3946,7 +3946,7 @@ export namespace Prisma {
 
   export type CategoriaGroupByOutputType = {
     id: number
-    categoria: string
+    nome: string
     _count: CategoriaCountAggregateOutputType | null
     _avg: CategoriaAvgAggregateOutputType | null
     _sum: CategoriaSumAggregateOutputType | null
@@ -3970,27 +3970,27 @@ export namespace Prisma {
 
   export type CategoriaSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    categoria?: boolean
+    nome?: boolean
     jogos?: boolean | Categoria$jogosArgs<ExtArgs>
     _count?: boolean | CategoriaCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["categoria"]>
 
   export type CategoriaSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    categoria?: boolean
+    nome?: boolean
   }, ExtArgs["result"]["categoria"]>
 
   export type CategoriaSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    categoria?: boolean
+    nome?: boolean
   }, ExtArgs["result"]["categoria"]>
 
   export type CategoriaSelectScalar = {
     id?: boolean
-    categoria?: boolean
+    nome?: boolean
   }
 
-  export type CategoriaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "categoria", ExtArgs["result"]["categoria"]>
+  export type CategoriaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nome", ExtArgs["result"]["categoria"]>
   export type CategoriaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     jogos?: boolean | Categoria$jogosArgs<ExtArgs>
     _count?: boolean | CategoriaCountOutputTypeDefaultArgs<ExtArgs>
@@ -4005,7 +4005,7 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
-      categoria: string
+      nome: string
     }, ExtArgs["result"]["categoria"]>
     composites: {}
   }
@@ -4431,7 +4431,7 @@ export namespace Prisma {
    */
   interface CategoriaFieldRefs {
     readonly id: FieldRef<"Categoria", 'Int'>
-    readonly categoria: FieldRef<"Categoria", 'String'>
+    readonly nome: FieldRef<"Categoria", 'String'>
   }
     
 
@@ -9272,7 +9272,7 @@ export namespace Prisma {
 
   export const CategoriaScalarFieldEnum: {
     id: 'id',
-    categoria: 'categoria'
+    nome: 'nome'
   };
 
   export type CategoriaScalarFieldEnum = (typeof CategoriaScalarFieldEnum)[keyof typeof CategoriaScalarFieldEnum]
@@ -9514,28 +9514,28 @@ export namespace Prisma {
     OR?: CategoriaWhereInput[]
     NOT?: CategoriaWhereInput | CategoriaWhereInput[]
     id?: IntFilter<"Categoria"> | number
-    categoria?: StringFilter<"Categoria"> | string
+    nome?: StringFilter<"Categoria"> | string
     jogos?: CategoriaEmJogosListRelationFilter
   }
 
   export type CategoriaOrderByWithRelationInput = {
     id?: SortOrder
-    categoria?: SortOrder
+    nome?: SortOrder
     jogos?: CategoriaEmJogosOrderByRelationAggregateInput
   }
 
   export type CategoriaWhereUniqueInput = Prisma.AtLeast<{
     id?: number
-    categoria?: string
+    nome?: string
     AND?: CategoriaWhereInput | CategoriaWhereInput[]
     OR?: CategoriaWhereInput[]
     NOT?: CategoriaWhereInput | CategoriaWhereInput[]
     jogos?: CategoriaEmJogosListRelationFilter
-  }, "id" | "categoria">
+  }, "id" | "nome">
 
   export type CategoriaOrderByWithAggregationInput = {
     id?: SortOrder
-    categoria?: SortOrder
+    nome?: SortOrder
     _count?: CategoriaCountOrderByAggregateInput
     _avg?: CategoriaAvgOrderByAggregateInput
     _max?: CategoriaMaxOrderByAggregateInput
@@ -9548,7 +9548,7 @@ export namespace Prisma {
     OR?: CategoriaScalarWhereWithAggregatesInput[]
     NOT?: CategoriaScalarWhereWithAggregatesInput | CategoriaScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Categoria"> | number
-    categoria?: StringWithAggregatesFilter<"Categoria"> | string
+    nome?: StringWithAggregatesFilter<"Categoria"> | string
   }
 
   export type CategoriaEmJogosWhereInput = {
@@ -9931,39 +9931,39 @@ export namespace Prisma {
   }
 
   export type CategoriaCreateInput = {
-    categoria: string
+    nome: string
     jogos?: CategoriaEmJogosCreateNestedManyWithoutCategoriaInput
   }
 
   export type CategoriaUncheckedCreateInput = {
     id?: number
-    categoria: string
+    nome: string
     jogos?: CategoriaEmJogosUncheckedCreateNestedManyWithoutCategoriaInput
   }
 
   export type CategoriaUpdateInput = {
-    categoria?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
     jogos?: CategoriaEmJogosUpdateManyWithoutCategoriaNestedInput
   }
 
   export type CategoriaUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
-    categoria?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
     jogos?: CategoriaEmJogosUncheckedUpdateManyWithoutCategoriaNestedInput
   }
 
   export type CategoriaCreateManyInput = {
     id?: number
-    categoria: string
+    nome: string
   }
 
   export type CategoriaUpdateManyMutationInput = {
-    categoria?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
   }
 
   export type CategoriaUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
-    categoria?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
   }
 
   export type CategoriaEmJogosCreateInput = {
@@ -10455,7 +10455,7 @@ export namespace Prisma {
 
   export type CategoriaCountOrderByAggregateInput = {
     id?: SortOrder
-    categoria?: SortOrder
+    nome?: SortOrder
   }
 
   export type CategoriaAvgOrderByAggregateInput = {
@@ -10464,12 +10464,12 @@ export namespace Prisma {
 
   export type CategoriaMaxOrderByAggregateInput = {
     id?: SortOrder
-    categoria?: SortOrder
+    nome?: SortOrder
   }
 
   export type CategoriaMinOrderByAggregateInput = {
     id?: SortOrder
-    categoria?: SortOrder
+    nome?: SortOrder
   }
 
   export type CategoriaSumOrderByAggregateInput = {
@@ -11578,12 +11578,12 @@ export namespace Prisma {
   }
 
   export type CategoriaCreateWithoutJogosInput = {
-    categoria: string
+    nome: string
   }
 
   export type CategoriaUncheckedCreateWithoutJogosInput = {
     id?: number
-    categoria: string
+    nome: string
   }
 
   export type CategoriaCreateOrConnectWithoutJogosInput = {
@@ -11631,12 +11631,12 @@ export namespace Prisma {
   }
 
   export type CategoriaUpdateWithoutJogosInput = {
-    categoria?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
   }
 
   export type CategoriaUncheckedUpdateWithoutJogosInput = {
     id?: IntFieldUpdateOperationsInput | number
-    categoria?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
   }
 
   export type JogoCreateWithoutComprasInput = {

@@ -39,7 +39,7 @@ model Jogo {
 
 model Categoria {
     id Int @id @default(autoincrement())
-    categoria String @unique
+    nome String @unique
     jogos CategoriaEmJogos[]
 }
 
