@@ -24,14 +24,16 @@ export function CategoriaCrud() {
     }
   }
 
-  async function getCategoriasByJogo(jogoId: number) {
+  async function getCategoriasByJogo(idJogo: number) {
     try {
       let records = await db.categoria.findMany({
         where: {
           jogos: {
-            every: {
-              idJogo: jogoId,
-            },
+            some: {
+                idJogo: {
+                    equals: idJogo
+                }
+            }
           },
         },
       });
@@ -40,4 +42,5 @@ export function CategoriaCrud() {
       console.log(e);
     }
   }
+  return {addCategoria, getCategoriaByNome, getCategoriasByJogo}
 }
