@@ -137,8 +137,12 @@ exports.Prisma.JogoScalarFieldEnum = {
 
 exports.Prisma.CategoriaScalarFieldEnum = {
   id: 'id',
-  tipo: 'tipo',
-  idJogo: 'idJogo'
+  nome: 'nome'
+};
+
+exports.Prisma.CategoriaEmJogosScalarFieldEnum = {
+  idJogo: 'idJogo',
+  idCategoria: 'idCategoria'
 };
 
 exports.Prisma.CompraScalarFieldEnum = {
@@ -185,6 +189,7 @@ exports.Prisma.ModelName = {
   Usuario: 'Usuario',
   Jogo: 'Jogo',
   Categoria: 'Categoria',
+  CategoriaEmJogos: 'CategoriaEmJogos',
   Compra: 'Compra',
   Conta: 'Conta',
   Sessao: 'Sessao'

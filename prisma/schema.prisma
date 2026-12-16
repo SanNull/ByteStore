@@ -70,16 +70,23 @@ model Jogo {
   titulo     String
   descricao  String
   imagemLink String
-  categorias Categoria[]
+  categorias CategoriaEmJogos[]
   preco      Float
   compras Compra[]
 }
 
 model Categoria {
     id Int @id @default(autoincrement())
-    tipo String
-    idJogo Int
-    jogo Jogo @relation(fields: [idJogo], references: [id])
+    nome String @unique
+    jogos CategoriaEmJogos[]
+}
+
+model CategoriaEmJogos{
+  idJogo  Int 
+  idCategoria Int
+  jogo Jogo @relation(fields: [idJogo], references: [id])
+  categoria Categoria @relation(fields: [idCategoria], references: [id])
+  @@id([idJogo, idCategoria])
 }
 
 model Compra {

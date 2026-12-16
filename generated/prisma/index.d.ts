@@ -29,6 +29,11 @@ export type Jogo = $Result.DefaultSelection<Prisma.$JogoPayload>
  */
 export type Categoria = $Result.DefaultSelection<Prisma.$CategoriaPayload>
 /**
+ * Model CategoriaEmJogos
+ * 
+ */
+export type CategoriaEmJogos = $Result.DefaultSelection<Prisma.$CategoriaEmJogosPayload>
+/**
  * Model Compra
  * 
  */
@@ -191,6 +196,16 @@ export class PrismaClient<
     * ```
     */
   get categoria(): Prisma.CategoriaDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.categoriaEmJogos`: Exposes CRUD operations for the **CategoriaEmJogos** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CategoriaEmJogos
+    * const categoriaEmJogos = await prisma.categoriaEmJogos.findMany()
+    * ```
+    */
+  get categoriaEmJogos(): Prisma.CategoriaEmJogosDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.compra`: Exposes CRUD operations for the **Compra** model.
@@ -665,6 +680,7 @@ export namespace Prisma {
     Usuario: 'Usuario',
     Jogo: 'Jogo',
     Categoria: 'Categoria',
+    CategoriaEmJogos: 'CategoriaEmJogos',
     Compra: 'Compra',
     Conta: 'Conta',
     Sessao: 'Sessao'
@@ -686,7 +702,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "usuario" | "jogo" | "categoria" | "compra" | "conta" | "sessao"
+      modelProps: "usuario" | "jogo" | "categoria" | "categoriaEmJogos" | "compra" | "conta" | "sessao"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -909,6 +925,80 @@ export namespace Prisma {
           count: {
             args: Prisma.CategoriaCountArgs<ExtArgs>
             result: $Utils.Optional<CategoriaCountAggregateOutputType> | number
+          }
+        }
+      }
+      CategoriaEmJogos: {
+        payload: Prisma.$CategoriaEmJogosPayload<ExtArgs>
+        fields: Prisma.CategoriaEmJogosFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CategoriaEmJogosFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CategoriaEmJogosPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CategoriaEmJogosFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CategoriaEmJogosPayload>
+          }
+          findFirst: {
+            args: Prisma.CategoriaEmJogosFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CategoriaEmJogosPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CategoriaEmJogosFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CategoriaEmJogosPayload>
+          }
+          findMany: {
+            args: Prisma.CategoriaEmJogosFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CategoriaEmJogosPayload>[]
+          }
+          create: {
+            args: Prisma.CategoriaEmJogosCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CategoriaEmJogosPayload>
+          }
+          createMany: {
+            args: Prisma.CategoriaEmJogosCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CategoriaEmJogosCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CategoriaEmJogosPayload>[]
+          }
+          delete: {
+            args: Prisma.CategoriaEmJogosDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CategoriaEmJogosPayload>
+          }
+          update: {
+            args: Prisma.CategoriaEmJogosUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CategoriaEmJogosPayload>
+          }
+          deleteMany: {
+            args: Prisma.CategoriaEmJogosDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CategoriaEmJogosUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CategoriaEmJogosUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CategoriaEmJogosPayload>[]
+          }
+          upsert: {
+            args: Prisma.CategoriaEmJogosUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CategoriaEmJogosPayload>
+          }
+          aggregate: {
+            args: Prisma.CategoriaEmJogosAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCategoriaEmJogos>
+          }
+          groupBy: {
+            args: Prisma.CategoriaEmJogosGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CategoriaEmJogosGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CategoriaEmJogosCountArgs<ExtArgs>
+            result: $Utils.Optional<CategoriaEmJogosCountAggregateOutputType> | number
           }
         }
       }
@@ -1233,6 +1323,7 @@ export namespace Prisma {
     usuario?: UsuarioOmit
     jogo?: JogoOmit
     categoria?: CategoriaOmit
+    categoriaEmJogos?: CategoriaEmJogosOmit
     compra?: CompraOmit
     conta?: ContaOmit
     sessao?: SessaoOmit
@@ -1389,7 +1480,7 @@ export namespace Prisma {
    * JogoCountOutputType without action
    */
   export type JogoCountOutputTypeCountCategoriasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: CategoriaWhereInput
+    where?: CategoriaEmJogosWhereInput
   }
 
   /**
@@ -1397,6 +1488,37 @@ export namespace Prisma {
    */
   export type JogoCountOutputTypeCountComprasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CompraWhereInput
+  }
+
+
+  /**
+   * Count Type CategoriaCountOutputType
+   */
+
+  export type CategoriaCountOutputType = {
+    jogos: number
+  }
+
+  export type CategoriaCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    jogos?: boolean | CategoriaCountOutputTypeCountJogosArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * CategoriaCountOutputType without action
+   */
+  export type CategoriaCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CategoriaCountOutputType
+     */
+    select?: CategoriaCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * CategoriaCountOutputType without action
+   */
+  export type CategoriaCountOutputTypeCountJogosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CategoriaEmJogosWhereInput
   }
 
 
@@ -2784,7 +2906,7 @@ export namespace Prisma {
   export type $JogoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Jogo"
     objects: {
-      categorias: Prisma.$CategoriaPayload<ExtArgs>[]
+      categorias: Prisma.$CategoriaEmJogosPayload<ExtArgs>[]
       compras: Prisma.$CompraPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -3187,7 +3309,7 @@ export namespace Prisma {
    */
   export interface Prisma__JogoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    categorias<T extends Jogo$categoriasArgs<ExtArgs> = {}>(args?: Subset<T, Jogo$categoriasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CategoriaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    categorias<T extends Jogo$categoriasArgs<ExtArgs> = {}>(args?: Subset<T, Jogo$categoriasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CategoriaEmJogosPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     compras<T extends Jogo$comprasArgs<ExtArgs> = {}>(args?: Subset<T, Jogo$comprasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompraPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -3613,23 +3735,23 @@ export namespace Prisma {
    */
   export type Jogo$categoriasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Categoria
+     * Select specific fields to fetch from the CategoriaEmJogos
      */
-    select?: CategoriaSelect<ExtArgs> | null
+    select?: CategoriaEmJogosSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Categoria
+     * Omit specific fields from the CategoriaEmJogos
      */
-    omit?: CategoriaOmit<ExtArgs> | null
+    omit?: CategoriaEmJogosOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: CategoriaInclude<ExtArgs> | null
-    where?: CategoriaWhereInput
-    orderBy?: CategoriaOrderByWithRelationInput | CategoriaOrderByWithRelationInput[]
-    cursor?: CategoriaWhereUniqueInput
+    include?: CategoriaEmJogosInclude<ExtArgs> | null
+    where?: CategoriaEmJogosWhereInput
+    orderBy?: CategoriaEmJogosOrderByWithRelationInput | CategoriaEmJogosOrderByWithRelationInput[]
+    cursor?: CategoriaEmJogosWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: CategoriaScalarFieldEnum | CategoriaScalarFieldEnum[]
+    distinct?: CategoriaEmJogosScalarFieldEnum | CategoriaEmJogosScalarFieldEnum[]
   }
 
   /**
@@ -3689,60 +3811,50 @@ export namespace Prisma {
 
   export type CategoriaAvgAggregateOutputType = {
     id: number | null
-    idJogo: number | null
   }
 
   export type CategoriaSumAggregateOutputType = {
     id: number | null
-    idJogo: number | null
   }
 
   export type CategoriaMinAggregateOutputType = {
     id: number | null
-    tipo: string | null
-    idJogo: number | null
+    nome: string | null
   }
 
   export type CategoriaMaxAggregateOutputType = {
     id: number | null
-    tipo: string | null
-    idJogo: number | null
+    nome: string | null
   }
 
   export type CategoriaCountAggregateOutputType = {
     id: number
-    tipo: number
-    idJogo: number
+    nome: number
     _all: number
   }
 
 
   export type CategoriaAvgAggregateInputType = {
     id?: true
-    idJogo?: true
   }
 
   export type CategoriaSumAggregateInputType = {
     id?: true
-    idJogo?: true
   }
 
   export type CategoriaMinAggregateInputType = {
     id?: true
-    tipo?: true
-    idJogo?: true
+    nome?: true
   }
 
   export type CategoriaMaxAggregateInputType = {
     id?: true
-    tipo?: true
-    idJogo?: true
+    nome?: true
   }
 
   export type CategoriaCountAggregateInputType = {
     id?: true
-    tipo?: true
-    idJogo?: true
+    nome?: true
     _all?: true
   }
 
@@ -3834,8 +3946,7 @@ export namespace Prisma {
 
   export type CategoriaGroupByOutputType = {
     id: number
-    tipo: string
-    idJogo: number
+    nome: string
     _count: CategoriaCountAggregateOutputType | null
     _avg: CategoriaAvgAggregateOutputType | null
     _sum: CategoriaSumAggregateOutputType | null
@@ -3859,51 +3970,42 @@ export namespace Prisma {
 
   export type CategoriaSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    tipo?: boolean
-    idJogo?: boolean
-    jogo?: boolean | JogoDefaultArgs<ExtArgs>
+    nome?: boolean
+    jogos?: boolean | Categoria$jogosArgs<ExtArgs>
+    _count?: boolean | CategoriaCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["categoria"]>
 
   export type CategoriaSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    tipo?: boolean
-    idJogo?: boolean
-    jogo?: boolean | JogoDefaultArgs<ExtArgs>
+    nome?: boolean
   }, ExtArgs["result"]["categoria"]>
 
   export type CategoriaSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    tipo?: boolean
-    idJogo?: boolean
-    jogo?: boolean | JogoDefaultArgs<ExtArgs>
+    nome?: boolean
   }, ExtArgs["result"]["categoria"]>
 
   export type CategoriaSelectScalar = {
     id?: boolean
-    tipo?: boolean
-    idJogo?: boolean
+    nome?: boolean
   }
 
-  export type CategoriaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tipo" | "idJogo", ExtArgs["result"]["categoria"]>
+  export type CategoriaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nome", ExtArgs["result"]["categoria"]>
   export type CategoriaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    jogo?: boolean | JogoDefaultArgs<ExtArgs>
+    jogos?: boolean | Categoria$jogosArgs<ExtArgs>
+    _count?: boolean | CategoriaCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type CategoriaIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    jogo?: boolean | JogoDefaultArgs<ExtArgs>
-  }
-  export type CategoriaIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    jogo?: boolean | JogoDefaultArgs<ExtArgs>
-  }
+  export type CategoriaIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type CategoriaIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $CategoriaPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Categoria"
     objects: {
-      jogo: Prisma.$JogoPayload<ExtArgs>
+      jogos: Prisma.$CategoriaEmJogosPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
-      tipo: string
-      idJogo: number
+      nome: string
     }, ExtArgs["result"]["categoria"]>
     composites: {}
   }
@@ -4298,7 +4400,7 @@ export namespace Prisma {
    */
   export interface Prisma__CategoriaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    jogo<T extends JogoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, JogoDefaultArgs<ExtArgs>>): Prisma__JogoClient<$Result.GetResult<Prisma.$JogoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    jogos<T extends Categoria$jogosArgs<ExtArgs> = {}>(args?: Subset<T, Categoria$jogosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CategoriaEmJogosPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4329,8 +4431,7 @@ export namespace Prisma {
    */
   interface CategoriaFieldRefs {
     readonly id: FieldRef<"Categoria", 'Int'>
-    readonly tipo: FieldRef<"Categoria", 'String'>
-    readonly idJogo: FieldRef<"Categoria", 'Int'>
+    readonly nome: FieldRef<"Categoria", 'String'>
   }
     
 
@@ -4578,10 +4679,6 @@ export namespace Prisma {
      * The data used to create many Categorias.
      */
     data: CategoriaCreateManyInput | CategoriaCreateManyInput[]
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: CategoriaIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -4652,10 +4749,6 @@ export namespace Prisma {
      * Limit how many Categorias to update.
      */
     limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: CategoriaIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -4725,6 +4818,30 @@ export namespace Prisma {
   }
 
   /**
+   * Categoria.jogos
+   */
+  export type Categoria$jogosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CategoriaEmJogos
+     */
+    select?: CategoriaEmJogosSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CategoriaEmJogos
+     */
+    omit?: CategoriaEmJogosOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CategoriaEmJogosInclude<ExtArgs> | null
+    where?: CategoriaEmJogosWhereInput
+    orderBy?: CategoriaEmJogosOrderByWithRelationInput | CategoriaEmJogosOrderByWithRelationInput[]
+    cursor?: CategoriaEmJogosWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CategoriaEmJogosScalarFieldEnum | CategoriaEmJogosScalarFieldEnum[]
+  }
+
+  /**
    * Categoria without action
    */
   export type CategoriaDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4740,6 +4857,1069 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: CategoriaInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CategoriaEmJogos
+   */
+
+  export type AggregateCategoriaEmJogos = {
+    _count: CategoriaEmJogosCountAggregateOutputType | null
+    _avg: CategoriaEmJogosAvgAggregateOutputType | null
+    _sum: CategoriaEmJogosSumAggregateOutputType | null
+    _min: CategoriaEmJogosMinAggregateOutputType | null
+    _max: CategoriaEmJogosMaxAggregateOutputType | null
+  }
+
+  export type CategoriaEmJogosAvgAggregateOutputType = {
+    idJogo: number | null
+    idCategoria: number | null
+  }
+
+  export type CategoriaEmJogosSumAggregateOutputType = {
+    idJogo: number | null
+    idCategoria: number | null
+  }
+
+  export type CategoriaEmJogosMinAggregateOutputType = {
+    idJogo: number | null
+    idCategoria: number | null
+  }
+
+  export type CategoriaEmJogosMaxAggregateOutputType = {
+    idJogo: number | null
+    idCategoria: number | null
+  }
+
+  export type CategoriaEmJogosCountAggregateOutputType = {
+    idJogo: number
+    idCategoria: number
+    _all: number
+  }
+
+
+  export type CategoriaEmJogosAvgAggregateInputType = {
+    idJogo?: true
+    idCategoria?: true
+  }
+
+  export type CategoriaEmJogosSumAggregateInputType = {
+    idJogo?: true
+    idCategoria?: true
+  }
+
+  export type CategoriaEmJogosMinAggregateInputType = {
+    idJogo?: true
+    idCategoria?: true
+  }
+
+  export type CategoriaEmJogosMaxAggregateInputType = {
+    idJogo?: true
+    idCategoria?: true
+  }
+
+  export type CategoriaEmJogosCountAggregateInputType = {
+    idJogo?: true
+    idCategoria?: true
+    _all?: true
+  }
+
+  export type CategoriaEmJogosAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CategoriaEmJogos to aggregate.
+     */
+    where?: CategoriaEmJogosWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CategoriaEmJogos to fetch.
+     */
+    orderBy?: CategoriaEmJogosOrderByWithRelationInput | CategoriaEmJogosOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CategoriaEmJogosWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CategoriaEmJogos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CategoriaEmJogos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CategoriaEmJogos
+    **/
+    _count?: true | CategoriaEmJogosCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CategoriaEmJogosAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CategoriaEmJogosSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CategoriaEmJogosMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CategoriaEmJogosMaxAggregateInputType
+  }
+
+  export type GetCategoriaEmJogosAggregateType<T extends CategoriaEmJogosAggregateArgs> = {
+        [P in keyof T & keyof AggregateCategoriaEmJogos]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCategoriaEmJogos[P]>
+      : GetScalarType<T[P], AggregateCategoriaEmJogos[P]>
+  }
+
+
+
+
+  export type CategoriaEmJogosGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CategoriaEmJogosWhereInput
+    orderBy?: CategoriaEmJogosOrderByWithAggregationInput | CategoriaEmJogosOrderByWithAggregationInput[]
+    by: CategoriaEmJogosScalarFieldEnum[] | CategoriaEmJogosScalarFieldEnum
+    having?: CategoriaEmJogosScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CategoriaEmJogosCountAggregateInputType | true
+    _avg?: CategoriaEmJogosAvgAggregateInputType
+    _sum?: CategoriaEmJogosSumAggregateInputType
+    _min?: CategoriaEmJogosMinAggregateInputType
+    _max?: CategoriaEmJogosMaxAggregateInputType
+  }
+
+  export type CategoriaEmJogosGroupByOutputType = {
+    idJogo: number
+    idCategoria: number
+    _count: CategoriaEmJogosCountAggregateOutputType | null
+    _avg: CategoriaEmJogosAvgAggregateOutputType | null
+    _sum: CategoriaEmJogosSumAggregateOutputType | null
+    _min: CategoriaEmJogosMinAggregateOutputType | null
+    _max: CategoriaEmJogosMaxAggregateOutputType | null
+  }
+
+  type GetCategoriaEmJogosGroupByPayload<T extends CategoriaEmJogosGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CategoriaEmJogosGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CategoriaEmJogosGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CategoriaEmJogosGroupByOutputType[P]>
+            : GetScalarType<T[P], CategoriaEmJogosGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CategoriaEmJogosSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    idJogo?: boolean
+    idCategoria?: boolean
+    jogo?: boolean | JogoDefaultArgs<ExtArgs>
+    categoria?: boolean | CategoriaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["categoriaEmJogos"]>
+
+  export type CategoriaEmJogosSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    idJogo?: boolean
+    idCategoria?: boolean
+    jogo?: boolean | JogoDefaultArgs<ExtArgs>
+    categoria?: boolean | CategoriaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["categoriaEmJogos"]>
+
+  export type CategoriaEmJogosSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    idJogo?: boolean
+    idCategoria?: boolean
+    jogo?: boolean | JogoDefaultArgs<ExtArgs>
+    categoria?: boolean | CategoriaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["categoriaEmJogos"]>
+
+  export type CategoriaEmJogosSelectScalar = {
+    idJogo?: boolean
+    idCategoria?: boolean
+  }
+
+  export type CategoriaEmJogosOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"idJogo" | "idCategoria", ExtArgs["result"]["categoriaEmJogos"]>
+  export type CategoriaEmJogosInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    jogo?: boolean | JogoDefaultArgs<ExtArgs>
+    categoria?: boolean | CategoriaDefaultArgs<ExtArgs>
+  }
+  export type CategoriaEmJogosIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    jogo?: boolean | JogoDefaultArgs<ExtArgs>
+    categoria?: boolean | CategoriaDefaultArgs<ExtArgs>
+  }
+  export type CategoriaEmJogosIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    jogo?: boolean | JogoDefaultArgs<ExtArgs>
+    categoria?: boolean | CategoriaDefaultArgs<ExtArgs>
+  }
+
+  export type $CategoriaEmJogosPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CategoriaEmJogos"
+    objects: {
+      jogo: Prisma.$JogoPayload<ExtArgs>
+      categoria: Prisma.$CategoriaPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      idJogo: number
+      idCategoria: number
+    }, ExtArgs["result"]["categoriaEmJogos"]>
+    composites: {}
+  }
+
+  type CategoriaEmJogosGetPayload<S extends boolean | null | undefined | CategoriaEmJogosDefaultArgs> = $Result.GetResult<Prisma.$CategoriaEmJogosPayload, S>
+
+  type CategoriaEmJogosCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CategoriaEmJogosFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CategoriaEmJogosCountAggregateInputType | true
+    }
+
+  export interface CategoriaEmJogosDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CategoriaEmJogos'], meta: { name: 'CategoriaEmJogos' } }
+    /**
+     * Find zero or one CategoriaEmJogos that matches the filter.
+     * @param {CategoriaEmJogosFindUniqueArgs} args - Arguments to find a CategoriaEmJogos
+     * @example
+     * // Get one CategoriaEmJogos
+     * const categoriaEmJogos = await prisma.categoriaEmJogos.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CategoriaEmJogosFindUniqueArgs>(args: SelectSubset<T, CategoriaEmJogosFindUniqueArgs<ExtArgs>>): Prisma__CategoriaEmJogosClient<$Result.GetResult<Prisma.$CategoriaEmJogosPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CategoriaEmJogos that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CategoriaEmJogosFindUniqueOrThrowArgs} args - Arguments to find a CategoriaEmJogos
+     * @example
+     * // Get one CategoriaEmJogos
+     * const categoriaEmJogos = await prisma.categoriaEmJogos.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CategoriaEmJogosFindUniqueOrThrowArgs>(args: SelectSubset<T, CategoriaEmJogosFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CategoriaEmJogosClient<$Result.GetResult<Prisma.$CategoriaEmJogosPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CategoriaEmJogos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CategoriaEmJogosFindFirstArgs} args - Arguments to find a CategoriaEmJogos
+     * @example
+     * // Get one CategoriaEmJogos
+     * const categoriaEmJogos = await prisma.categoriaEmJogos.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CategoriaEmJogosFindFirstArgs>(args?: SelectSubset<T, CategoriaEmJogosFindFirstArgs<ExtArgs>>): Prisma__CategoriaEmJogosClient<$Result.GetResult<Prisma.$CategoriaEmJogosPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CategoriaEmJogos that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CategoriaEmJogosFindFirstOrThrowArgs} args - Arguments to find a CategoriaEmJogos
+     * @example
+     * // Get one CategoriaEmJogos
+     * const categoriaEmJogos = await prisma.categoriaEmJogos.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CategoriaEmJogosFindFirstOrThrowArgs>(args?: SelectSubset<T, CategoriaEmJogosFindFirstOrThrowArgs<ExtArgs>>): Prisma__CategoriaEmJogosClient<$Result.GetResult<Prisma.$CategoriaEmJogosPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CategoriaEmJogos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CategoriaEmJogosFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CategoriaEmJogos
+     * const categoriaEmJogos = await prisma.categoriaEmJogos.findMany()
+     * 
+     * // Get first 10 CategoriaEmJogos
+     * const categoriaEmJogos = await prisma.categoriaEmJogos.findMany({ take: 10 })
+     * 
+     * // Only select the `idJogo`
+     * const categoriaEmJogosWithIdJogoOnly = await prisma.categoriaEmJogos.findMany({ select: { idJogo: true } })
+     * 
+     */
+    findMany<T extends CategoriaEmJogosFindManyArgs>(args?: SelectSubset<T, CategoriaEmJogosFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CategoriaEmJogosPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CategoriaEmJogos.
+     * @param {CategoriaEmJogosCreateArgs} args - Arguments to create a CategoriaEmJogos.
+     * @example
+     * // Create one CategoriaEmJogos
+     * const CategoriaEmJogos = await prisma.categoriaEmJogos.create({
+     *   data: {
+     *     // ... data to create a CategoriaEmJogos
+     *   }
+     * })
+     * 
+     */
+    create<T extends CategoriaEmJogosCreateArgs>(args: SelectSubset<T, CategoriaEmJogosCreateArgs<ExtArgs>>): Prisma__CategoriaEmJogosClient<$Result.GetResult<Prisma.$CategoriaEmJogosPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CategoriaEmJogos.
+     * @param {CategoriaEmJogosCreateManyArgs} args - Arguments to create many CategoriaEmJogos.
+     * @example
+     * // Create many CategoriaEmJogos
+     * const categoriaEmJogos = await prisma.categoriaEmJogos.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CategoriaEmJogosCreateManyArgs>(args?: SelectSubset<T, CategoriaEmJogosCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CategoriaEmJogos and returns the data saved in the database.
+     * @param {CategoriaEmJogosCreateManyAndReturnArgs} args - Arguments to create many CategoriaEmJogos.
+     * @example
+     * // Create many CategoriaEmJogos
+     * const categoriaEmJogos = await prisma.categoriaEmJogos.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CategoriaEmJogos and only return the `idJogo`
+     * const categoriaEmJogosWithIdJogoOnly = await prisma.categoriaEmJogos.createManyAndReturn({
+     *   select: { idJogo: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CategoriaEmJogosCreateManyAndReturnArgs>(args?: SelectSubset<T, CategoriaEmJogosCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CategoriaEmJogosPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CategoriaEmJogos.
+     * @param {CategoriaEmJogosDeleteArgs} args - Arguments to delete one CategoriaEmJogos.
+     * @example
+     * // Delete one CategoriaEmJogos
+     * const CategoriaEmJogos = await prisma.categoriaEmJogos.delete({
+     *   where: {
+     *     // ... filter to delete one CategoriaEmJogos
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CategoriaEmJogosDeleteArgs>(args: SelectSubset<T, CategoriaEmJogosDeleteArgs<ExtArgs>>): Prisma__CategoriaEmJogosClient<$Result.GetResult<Prisma.$CategoriaEmJogosPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CategoriaEmJogos.
+     * @param {CategoriaEmJogosUpdateArgs} args - Arguments to update one CategoriaEmJogos.
+     * @example
+     * // Update one CategoriaEmJogos
+     * const categoriaEmJogos = await prisma.categoriaEmJogos.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CategoriaEmJogosUpdateArgs>(args: SelectSubset<T, CategoriaEmJogosUpdateArgs<ExtArgs>>): Prisma__CategoriaEmJogosClient<$Result.GetResult<Prisma.$CategoriaEmJogosPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CategoriaEmJogos.
+     * @param {CategoriaEmJogosDeleteManyArgs} args - Arguments to filter CategoriaEmJogos to delete.
+     * @example
+     * // Delete a few CategoriaEmJogos
+     * const { count } = await prisma.categoriaEmJogos.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CategoriaEmJogosDeleteManyArgs>(args?: SelectSubset<T, CategoriaEmJogosDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CategoriaEmJogos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CategoriaEmJogosUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CategoriaEmJogos
+     * const categoriaEmJogos = await prisma.categoriaEmJogos.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CategoriaEmJogosUpdateManyArgs>(args: SelectSubset<T, CategoriaEmJogosUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CategoriaEmJogos and returns the data updated in the database.
+     * @param {CategoriaEmJogosUpdateManyAndReturnArgs} args - Arguments to update many CategoriaEmJogos.
+     * @example
+     * // Update many CategoriaEmJogos
+     * const categoriaEmJogos = await prisma.categoriaEmJogos.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CategoriaEmJogos and only return the `idJogo`
+     * const categoriaEmJogosWithIdJogoOnly = await prisma.categoriaEmJogos.updateManyAndReturn({
+     *   select: { idJogo: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CategoriaEmJogosUpdateManyAndReturnArgs>(args: SelectSubset<T, CategoriaEmJogosUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CategoriaEmJogosPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CategoriaEmJogos.
+     * @param {CategoriaEmJogosUpsertArgs} args - Arguments to update or create a CategoriaEmJogos.
+     * @example
+     * // Update or create a CategoriaEmJogos
+     * const categoriaEmJogos = await prisma.categoriaEmJogos.upsert({
+     *   create: {
+     *     // ... data to create a CategoriaEmJogos
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CategoriaEmJogos we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CategoriaEmJogosUpsertArgs>(args: SelectSubset<T, CategoriaEmJogosUpsertArgs<ExtArgs>>): Prisma__CategoriaEmJogosClient<$Result.GetResult<Prisma.$CategoriaEmJogosPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CategoriaEmJogos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CategoriaEmJogosCountArgs} args - Arguments to filter CategoriaEmJogos to count.
+     * @example
+     * // Count the number of CategoriaEmJogos
+     * const count = await prisma.categoriaEmJogos.count({
+     *   where: {
+     *     // ... the filter for the CategoriaEmJogos we want to count
+     *   }
+     * })
+    **/
+    count<T extends CategoriaEmJogosCountArgs>(
+      args?: Subset<T, CategoriaEmJogosCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CategoriaEmJogosCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CategoriaEmJogos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CategoriaEmJogosAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CategoriaEmJogosAggregateArgs>(args: Subset<T, CategoriaEmJogosAggregateArgs>): Prisma.PrismaPromise<GetCategoriaEmJogosAggregateType<T>>
+
+    /**
+     * Group by CategoriaEmJogos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CategoriaEmJogosGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CategoriaEmJogosGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CategoriaEmJogosGroupByArgs['orderBy'] }
+        : { orderBy?: CategoriaEmJogosGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CategoriaEmJogosGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCategoriaEmJogosGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CategoriaEmJogos model
+   */
+  readonly fields: CategoriaEmJogosFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CategoriaEmJogos.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CategoriaEmJogosClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    jogo<T extends JogoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, JogoDefaultArgs<ExtArgs>>): Prisma__JogoClient<$Result.GetResult<Prisma.$JogoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    categoria<T extends CategoriaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CategoriaDefaultArgs<ExtArgs>>): Prisma__CategoriaClient<$Result.GetResult<Prisma.$CategoriaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CategoriaEmJogos model
+   */
+  interface CategoriaEmJogosFieldRefs {
+    readonly idJogo: FieldRef<"CategoriaEmJogos", 'Int'>
+    readonly idCategoria: FieldRef<"CategoriaEmJogos", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CategoriaEmJogos findUnique
+   */
+  export type CategoriaEmJogosFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CategoriaEmJogos
+     */
+    select?: CategoriaEmJogosSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CategoriaEmJogos
+     */
+    omit?: CategoriaEmJogosOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CategoriaEmJogosInclude<ExtArgs> | null
+    /**
+     * Filter, which CategoriaEmJogos to fetch.
+     */
+    where: CategoriaEmJogosWhereUniqueInput
+  }
+
+  /**
+   * CategoriaEmJogos findUniqueOrThrow
+   */
+  export type CategoriaEmJogosFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CategoriaEmJogos
+     */
+    select?: CategoriaEmJogosSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CategoriaEmJogos
+     */
+    omit?: CategoriaEmJogosOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CategoriaEmJogosInclude<ExtArgs> | null
+    /**
+     * Filter, which CategoriaEmJogos to fetch.
+     */
+    where: CategoriaEmJogosWhereUniqueInput
+  }
+
+  /**
+   * CategoriaEmJogos findFirst
+   */
+  export type CategoriaEmJogosFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CategoriaEmJogos
+     */
+    select?: CategoriaEmJogosSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CategoriaEmJogos
+     */
+    omit?: CategoriaEmJogosOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CategoriaEmJogosInclude<ExtArgs> | null
+    /**
+     * Filter, which CategoriaEmJogos to fetch.
+     */
+    where?: CategoriaEmJogosWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CategoriaEmJogos to fetch.
+     */
+    orderBy?: CategoriaEmJogosOrderByWithRelationInput | CategoriaEmJogosOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CategoriaEmJogos.
+     */
+    cursor?: CategoriaEmJogosWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CategoriaEmJogos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CategoriaEmJogos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CategoriaEmJogos.
+     */
+    distinct?: CategoriaEmJogosScalarFieldEnum | CategoriaEmJogosScalarFieldEnum[]
+  }
+
+  /**
+   * CategoriaEmJogos findFirstOrThrow
+   */
+  export type CategoriaEmJogosFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CategoriaEmJogos
+     */
+    select?: CategoriaEmJogosSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CategoriaEmJogos
+     */
+    omit?: CategoriaEmJogosOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CategoriaEmJogosInclude<ExtArgs> | null
+    /**
+     * Filter, which CategoriaEmJogos to fetch.
+     */
+    where?: CategoriaEmJogosWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CategoriaEmJogos to fetch.
+     */
+    orderBy?: CategoriaEmJogosOrderByWithRelationInput | CategoriaEmJogosOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CategoriaEmJogos.
+     */
+    cursor?: CategoriaEmJogosWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CategoriaEmJogos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CategoriaEmJogos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CategoriaEmJogos.
+     */
+    distinct?: CategoriaEmJogosScalarFieldEnum | CategoriaEmJogosScalarFieldEnum[]
+  }
+
+  /**
+   * CategoriaEmJogos findMany
+   */
+  export type CategoriaEmJogosFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CategoriaEmJogos
+     */
+    select?: CategoriaEmJogosSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CategoriaEmJogos
+     */
+    omit?: CategoriaEmJogosOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CategoriaEmJogosInclude<ExtArgs> | null
+    /**
+     * Filter, which CategoriaEmJogos to fetch.
+     */
+    where?: CategoriaEmJogosWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CategoriaEmJogos to fetch.
+     */
+    orderBy?: CategoriaEmJogosOrderByWithRelationInput | CategoriaEmJogosOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CategoriaEmJogos.
+     */
+    cursor?: CategoriaEmJogosWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CategoriaEmJogos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CategoriaEmJogos.
+     */
+    skip?: number
+    distinct?: CategoriaEmJogosScalarFieldEnum | CategoriaEmJogosScalarFieldEnum[]
+  }
+
+  /**
+   * CategoriaEmJogos create
+   */
+  export type CategoriaEmJogosCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CategoriaEmJogos
+     */
+    select?: CategoriaEmJogosSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CategoriaEmJogos
+     */
+    omit?: CategoriaEmJogosOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CategoriaEmJogosInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CategoriaEmJogos.
+     */
+    data: XOR<CategoriaEmJogosCreateInput, CategoriaEmJogosUncheckedCreateInput>
+  }
+
+  /**
+   * CategoriaEmJogos createMany
+   */
+  export type CategoriaEmJogosCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CategoriaEmJogos.
+     */
+    data: CategoriaEmJogosCreateManyInput | CategoriaEmJogosCreateManyInput[]
+  }
+
+  /**
+   * CategoriaEmJogos createManyAndReturn
+   */
+  export type CategoriaEmJogosCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CategoriaEmJogos
+     */
+    select?: CategoriaEmJogosSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CategoriaEmJogos
+     */
+    omit?: CategoriaEmJogosOmit<ExtArgs> | null
+    /**
+     * The data used to create many CategoriaEmJogos.
+     */
+    data: CategoriaEmJogosCreateManyInput | CategoriaEmJogosCreateManyInput[]
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CategoriaEmJogosIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CategoriaEmJogos update
+   */
+  export type CategoriaEmJogosUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CategoriaEmJogos
+     */
+    select?: CategoriaEmJogosSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CategoriaEmJogos
+     */
+    omit?: CategoriaEmJogosOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CategoriaEmJogosInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CategoriaEmJogos.
+     */
+    data: XOR<CategoriaEmJogosUpdateInput, CategoriaEmJogosUncheckedUpdateInput>
+    /**
+     * Choose, which CategoriaEmJogos to update.
+     */
+    where: CategoriaEmJogosWhereUniqueInput
+  }
+
+  /**
+   * CategoriaEmJogos updateMany
+   */
+  export type CategoriaEmJogosUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CategoriaEmJogos.
+     */
+    data: XOR<CategoriaEmJogosUpdateManyMutationInput, CategoriaEmJogosUncheckedUpdateManyInput>
+    /**
+     * Filter which CategoriaEmJogos to update
+     */
+    where?: CategoriaEmJogosWhereInput
+    /**
+     * Limit how many CategoriaEmJogos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CategoriaEmJogos updateManyAndReturn
+   */
+  export type CategoriaEmJogosUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CategoriaEmJogos
+     */
+    select?: CategoriaEmJogosSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CategoriaEmJogos
+     */
+    omit?: CategoriaEmJogosOmit<ExtArgs> | null
+    /**
+     * The data used to update CategoriaEmJogos.
+     */
+    data: XOR<CategoriaEmJogosUpdateManyMutationInput, CategoriaEmJogosUncheckedUpdateManyInput>
+    /**
+     * Filter which CategoriaEmJogos to update
+     */
+    where?: CategoriaEmJogosWhereInput
+    /**
+     * Limit how many CategoriaEmJogos to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CategoriaEmJogosIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CategoriaEmJogos upsert
+   */
+  export type CategoriaEmJogosUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CategoriaEmJogos
+     */
+    select?: CategoriaEmJogosSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CategoriaEmJogos
+     */
+    omit?: CategoriaEmJogosOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CategoriaEmJogosInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CategoriaEmJogos to update in case it exists.
+     */
+    where: CategoriaEmJogosWhereUniqueInput
+    /**
+     * In case the CategoriaEmJogos found by the `where` argument doesn't exist, create a new CategoriaEmJogos with this data.
+     */
+    create: XOR<CategoriaEmJogosCreateInput, CategoriaEmJogosUncheckedCreateInput>
+    /**
+     * In case the CategoriaEmJogos was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CategoriaEmJogosUpdateInput, CategoriaEmJogosUncheckedUpdateInput>
+  }
+
+  /**
+   * CategoriaEmJogos delete
+   */
+  export type CategoriaEmJogosDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CategoriaEmJogos
+     */
+    select?: CategoriaEmJogosSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CategoriaEmJogos
+     */
+    omit?: CategoriaEmJogosOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CategoriaEmJogosInclude<ExtArgs> | null
+    /**
+     * Filter which CategoriaEmJogos to delete.
+     */
+    where: CategoriaEmJogosWhereUniqueInput
+  }
+
+  /**
+   * CategoriaEmJogos deleteMany
+   */
+  export type CategoriaEmJogosDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CategoriaEmJogos to delete
+     */
+    where?: CategoriaEmJogosWhereInput
+    /**
+     * Limit how many CategoriaEmJogos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CategoriaEmJogos without action
+   */
+  export type CategoriaEmJogosDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CategoriaEmJogos
+     */
+    select?: CategoriaEmJogosSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CategoriaEmJogos
+     */
+    omit?: CategoriaEmJogosOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CategoriaEmJogosInclude<ExtArgs> | null
   }
 
 
@@ -8092,11 +9272,18 @@ export namespace Prisma {
 
   export const CategoriaScalarFieldEnum: {
     id: 'id',
-    tipo: 'tipo',
-    idJogo: 'idJogo'
+    nome: 'nome'
   };
 
   export type CategoriaScalarFieldEnum = (typeof CategoriaScalarFieldEnum)[keyof typeof CategoriaScalarFieldEnum]
+
+
+  export const CategoriaEmJogosScalarFieldEnum: {
+    idJogo: 'idJogo',
+    idCategoria: 'idCategoria'
+  };
+
+  export type CategoriaEmJogosScalarFieldEnum = (typeof CategoriaEmJogosScalarFieldEnum)[keyof typeof CategoriaEmJogosScalarFieldEnum]
 
 
   export const CompraScalarFieldEnum: {
@@ -8271,7 +9458,7 @@ export namespace Prisma {
     descricao?: StringFilter<"Jogo"> | string
     imagemLink?: StringFilter<"Jogo"> | string
     preco?: FloatFilter<"Jogo"> | number
-    categorias?: CategoriaListRelationFilter
+    categorias?: CategoriaEmJogosListRelationFilter
     compras?: CompraListRelationFilter
   }
 
@@ -8281,7 +9468,7 @@ export namespace Prisma {
     descricao?: SortOrder
     imagemLink?: SortOrder
     preco?: SortOrder
-    categorias?: CategoriaOrderByRelationAggregateInput
+    categorias?: CategoriaEmJogosOrderByRelationAggregateInput
     compras?: CompraOrderByRelationAggregateInput
   }
 
@@ -8294,7 +9481,7 @@ export namespace Prisma {
     descricao?: StringFilter<"Jogo"> | string
     imagemLink?: StringFilter<"Jogo"> | string
     preco?: FloatFilter<"Jogo"> | number
-    categorias?: CategoriaListRelationFilter
+    categorias?: CategoriaEmJogosListRelationFilter
     compras?: CompraListRelationFilter
   }, "id">
 
@@ -8327,32 +9514,28 @@ export namespace Prisma {
     OR?: CategoriaWhereInput[]
     NOT?: CategoriaWhereInput | CategoriaWhereInput[]
     id?: IntFilter<"Categoria"> | number
-    tipo?: StringFilter<"Categoria"> | string
-    idJogo?: IntFilter<"Categoria"> | number
-    jogo?: XOR<JogoScalarRelationFilter, JogoWhereInput>
+    nome?: StringFilter<"Categoria"> | string
+    jogos?: CategoriaEmJogosListRelationFilter
   }
 
   export type CategoriaOrderByWithRelationInput = {
     id?: SortOrder
-    tipo?: SortOrder
-    idJogo?: SortOrder
-    jogo?: JogoOrderByWithRelationInput
+    nome?: SortOrder
+    jogos?: CategoriaEmJogosOrderByRelationAggregateInput
   }
 
   export type CategoriaWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    nome?: string
     AND?: CategoriaWhereInput | CategoriaWhereInput[]
     OR?: CategoriaWhereInput[]
     NOT?: CategoriaWhereInput | CategoriaWhereInput[]
-    tipo?: StringFilter<"Categoria"> | string
-    idJogo?: IntFilter<"Categoria"> | number
-    jogo?: XOR<JogoScalarRelationFilter, JogoWhereInput>
-  }, "id">
+    jogos?: CategoriaEmJogosListRelationFilter
+  }, "id" | "nome">
 
   export type CategoriaOrderByWithAggregationInput = {
     id?: SortOrder
-    tipo?: SortOrder
-    idJogo?: SortOrder
+    nome?: SortOrder
     _count?: CategoriaCountOrderByAggregateInput
     _avg?: CategoriaAvgOrderByAggregateInput
     _max?: CategoriaMaxOrderByAggregateInput
@@ -8365,8 +9548,53 @@ export namespace Prisma {
     OR?: CategoriaScalarWhereWithAggregatesInput[]
     NOT?: CategoriaScalarWhereWithAggregatesInput | CategoriaScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Categoria"> | number
-    tipo?: StringWithAggregatesFilter<"Categoria"> | string
-    idJogo?: IntWithAggregatesFilter<"Categoria"> | number
+    nome?: StringWithAggregatesFilter<"Categoria"> | string
+  }
+
+  export type CategoriaEmJogosWhereInput = {
+    AND?: CategoriaEmJogosWhereInput | CategoriaEmJogosWhereInput[]
+    OR?: CategoriaEmJogosWhereInput[]
+    NOT?: CategoriaEmJogosWhereInput | CategoriaEmJogosWhereInput[]
+    idJogo?: IntFilter<"CategoriaEmJogos"> | number
+    idCategoria?: IntFilter<"CategoriaEmJogos"> | number
+    jogo?: XOR<JogoScalarRelationFilter, JogoWhereInput>
+    categoria?: XOR<CategoriaScalarRelationFilter, CategoriaWhereInput>
+  }
+
+  export type CategoriaEmJogosOrderByWithRelationInput = {
+    idJogo?: SortOrder
+    idCategoria?: SortOrder
+    jogo?: JogoOrderByWithRelationInput
+    categoria?: CategoriaOrderByWithRelationInput
+  }
+
+  export type CategoriaEmJogosWhereUniqueInput = Prisma.AtLeast<{
+    idJogo_idCategoria?: CategoriaEmJogosIdJogoIdCategoriaCompoundUniqueInput
+    AND?: CategoriaEmJogosWhereInput | CategoriaEmJogosWhereInput[]
+    OR?: CategoriaEmJogosWhereInput[]
+    NOT?: CategoriaEmJogosWhereInput | CategoriaEmJogosWhereInput[]
+    idJogo?: IntFilter<"CategoriaEmJogos"> | number
+    idCategoria?: IntFilter<"CategoriaEmJogos"> | number
+    jogo?: XOR<JogoScalarRelationFilter, JogoWhereInput>
+    categoria?: XOR<CategoriaScalarRelationFilter, CategoriaWhereInput>
+  }, "idJogo_idCategoria">
+
+  export type CategoriaEmJogosOrderByWithAggregationInput = {
+    idJogo?: SortOrder
+    idCategoria?: SortOrder
+    _count?: CategoriaEmJogosCountOrderByAggregateInput
+    _avg?: CategoriaEmJogosAvgOrderByAggregateInput
+    _max?: CategoriaEmJogosMaxOrderByAggregateInput
+    _min?: CategoriaEmJogosMinOrderByAggregateInput
+    _sum?: CategoriaEmJogosSumOrderByAggregateInput
+  }
+
+  export type CategoriaEmJogosScalarWhereWithAggregatesInput = {
+    AND?: CategoriaEmJogosScalarWhereWithAggregatesInput | CategoriaEmJogosScalarWhereWithAggregatesInput[]
+    OR?: CategoriaEmJogosScalarWhereWithAggregatesInput[]
+    NOT?: CategoriaEmJogosScalarWhereWithAggregatesInput | CategoriaEmJogosScalarWhereWithAggregatesInput[]
+    idJogo?: IntWithAggregatesFilter<"CategoriaEmJogos"> | number
+    idCategoria?: IntWithAggregatesFilter<"CategoriaEmJogos"> | number
   }
 
   export type CompraWhereInput = {
@@ -8646,7 +9874,7 @@ export namespace Prisma {
     descricao: string
     imagemLink: string
     preco: number
-    categorias?: CategoriaCreateNestedManyWithoutJogoInput
+    categorias?: CategoriaEmJogosCreateNestedManyWithoutJogoInput
     compras?: CompraCreateNestedManyWithoutJogoInput
   }
 
@@ -8656,7 +9884,7 @@ export namespace Prisma {
     descricao: string
     imagemLink: string
     preco: number
-    categorias?: CategoriaUncheckedCreateNestedManyWithoutJogoInput
+    categorias?: CategoriaEmJogosUncheckedCreateNestedManyWithoutJogoInput
     compras?: CompraUncheckedCreateNestedManyWithoutJogoInput
   }
 
@@ -8665,7 +9893,7 @@ export namespace Prisma {
     descricao?: StringFieldUpdateOperationsInput | string
     imagemLink?: StringFieldUpdateOperationsInput | string
     preco?: FloatFieldUpdateOperationsInput | number
-    categorias?: CategoriaUpdateManyWithoutJogoNestedInput
+    categorias?: CategoriaEmJogosUpdateManyWithoutJogoNestedInput
     compras?: CompraUpdateManyWithoutJogoNestedInput
   }
 
@@ -8675,7 +9903,7 @@ export namespace Prisma {
     descricao?: StringFieldUpdateOperationsInput | string
     imagemLink?: StringFieldUpdateOperationsInput | string
     preco?: FloatFieldUpdateOperationsInput | number
-    categorias?: CategoriaUncheckedUpdateManyWithoutJogoNestedInput
+    categorias?: CategoriaEmJogosUncheckedUpdateManyWithoutJogoNestedInput
     compras?: CompraUncheckedUpdateManyWithoutJogoNestedInput
   }
 
@@ -8703,41 +9931,73 @@ export namespace Prisma {
   }
 
   export type CategoriaCreateInput = {
-    tipo: string
-    jogo: JogoCreateNestedOneWithoutCategoriasInput
+    nome: string
+    jogos?: CategoriaEmJogosCreateNestedManyWithoutCategoriaInput
   }
 
   export type CategoriaUncheckedCreateInput = {
     id?: number
-    tipo: string
-    idJogo: number
+    nome: string
+    jogos?: CategoriaEmJogosUncheckedCreateNestedManyWithoutCategoriaInput
   }
 
   export type CategoriaUpdateInput = {
-    tipo?: StringFieldUpdateOperationsInput | string
-    jogo?: JogoUpdateOneRequiredWithoutCategoriasNestedInput
+    nome?: StringFieldUpdateOperationsInput | string
+    jogos?: CategoriaEmJogosUpdateManyWithoutCategoriaNestedInput
   }
 
   export type CategoriaUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
-    tipo?: StringFieldUpdateOperationsInput | string
-    idJogo?: IntFieldUpdateOperationsInput | number
+    nome?: StringFieldUpdateOperationsInput | string
+    jogos?: CategoriaEmJogosUncheckedUpdateManyWithoutCategoriaNestedInput
   }
 
   export type CategoriaCreateManyInput = {
     id?: number
-    tipo: string
-    idJogo: number
+    nome: string
   }
 
   export type CategoriaUpdateManyMutationInput = {
-    tipo?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
   }
 
   export type CategoriaUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
-    tipo?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type CategoriaEmJogosCreateInput = {
+    jogo: JogoCreateNestedOneWithoutCategoriasInput
+    categoria: CategoriaCreateNestedOneWithoutJogosInput
+  }
+
+  export type CategoriaEmJogosUncheckedCreateInput = {
+    idJogo: number
+    idCategoria: number
+  }
+
+  export type CategoriaEmJogosUpdateInput = {
+    jogo?: JogoUpdateOneRequiredWithoutCategoriasNestedInput
+    categoria?: CategoriaUpdateOneRequiredWithoutJogosNestedInput
+  }
+
+  export type CategoriaEmJogosUncheckedUpdateInput = {
     idJogo?: IntFieldUpdateOperationsInput | number
+    idCategoria?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CategoriaEmJogosCreateManyInput = {
+    idJogo: number
+    idCategoria: number
+  }
+
+  export type CategoriaEmJogosUpdateManyMutationInput = {
+
+  }
+
+  export type CategoriaEmJogosUncheckedUpdateManyInput = {
+    idJogo?: IntFieldUpdateOperationsInput | number
+    idCategoria?: IntFieldUpdateOperationsInput | number
   }
 
   export type CompraCreateInput = {
@@ -9117,13 +10377,13 @@ export namespace Prisma {
     not?: NestedFloatFilter<$PrismaModel> | number
   }
 
-  export type CategoriaListRelationFilter = {
-    every?: CategoriaWhereInput
-    some?: CategoriaWhereInput
-    none?: CategoriaWhereInput
+  export type CategoriaEmJogosListRelationFilter = {
+    every?: CategoriaEmJogosWhereInput
+    some?: CategoriaEmJogosWhereInput
+    none?: CategoriaEmJogosWhereInput
   }
 
-  export type CategoriaOrderByRelationAggregateInput = {
+  export type CategoriaEmJogosOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -9193,37 +10453,67 @@ export namespace Prisma {
     _max?: NestedFloatFilter<$PrismaModel>
   }
 
+  export type CategoriaCountOrderByAggregateInput = {
+    id?: SortOrder
+    nome?: SortOrder
+  }
+
+  export type CategoriaAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type CategoriaMaxOrderByAggregateInput = {
+    id?: SortOrder
+    nome?: SortOrder
+  }
+
+  export type CategoriaMinOrderByAggregateInput = {
+    id?: SortOrder
+    nome?: SortOrder
+  }
+
+  export type CategoriaSumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
   export type JogoScalarRelationFilter = {
     is?: JogoWhereInput
     isNot?: JogoWhereInput
   }
 
-  export type CategoriaCountOrderByAggregateInput = {
-    id?: SortOrder
-    tipo?: SortOrder
-    idJogo?: SortOrder
+  export type CategoriaScalarRelationFilter = {
+    is?: CategoriaWhereInput
+    isNot?: CategoriaWhereInput
   }
 
-  export type CategoriaAvgOrderByAggregateInput = {
-    id?: SortOrder
-    idJogo?: SortOrder
+  export type CategoriaEmJogosIdJogoIdCategoriaCompoundUniqueInput = {
+    idJogo: number
+    idCategoria: number
   }
 
-  export type CategoriaMaxOrderByAggregateInput = {
-    id?: SortOrder
-    tipo?: SortOrder
+  export type CategoriaEmJogosCountOrderByAggregateInput = {
     idJogo?: SortOrder
+    idCategoria?: SortOrder
   }
 
-  export type CategoriaMinOrderByAggregateInput = {
-    id?: SortOrder
-    tipo?: SortOrder
+  export type CategoriaEmJogosAvgOrderByAggregateInput = {
     idJogo?: SortOrder
+    idCategoria?: SortOrder
   }
 
-  export type CategoriaSumOrderByAggregateInput = {
-    id?: SortOrder
+  export type CategoriaEmJogosMaxOrderByAggregateInput = {
     idJogo?: SortOrder
+    idCategoria?: SortOrder
+  }
+
+  export type CategoriaEmJogosMinOrderByAggregateInput = {
+    idJogo?: SortOrder
+    idCategoria?: SortOrder
+  }
+
+  export type CategoriaEmJogosSumOrderByAggregateInput = {
+    idJogo?: SortOrder
+    idCategoria?: SortOrder
   }
 
   export type UsuarioScalarRelationFilter = {
@@ -9536,11 +10826,11 @@ export namespace Prisma {
     deleteMany?: SessaoScalarWhereInput | SessaoScalarWhereInput[]
   }
 
-  export type CategoriaCreateNestedManyWithoutJogoInput = {
-    create?: XOR<CategoriaCreateWithoutJogoInput, CategoriaUncheckedCreateWithoutJogoInput> | CategoriaCreateWithoutJogoInput[] | CategoriaUncheckedCreateWithoutJogoInput[]
-    connectOrCreate?: CategoriaCreateOrConnectWithoutJogoInput | CategoriaCreateOrConnectWithoutJogoInput[]
-    createMany?: CategoriaCreateManyJogoInputEnvelope
-    connect?: CategoriaWhereUniqueInput | CategoriaWhereUniqueInput[]
+  export type CategoriaEmJogosCreateNestedManyWithoutJogoInput = {
+    create?: XOR<CategoriaEmJogosCreateWithoutJogoInput, CategoriaEmJogosUncheckedCreateWithoutJogoInput> | CategoriaEmJogosCreateWithoutJogoInput[] | CategoriaEmJogosUncheckedCreateWithoutJogoInput[]
+    connectOrCreate?: CategoriaEmJogosCreateOrConnectWithoutJogoInput | CategoriaEmJogosCreateOrConnectWithoutJogoInput[]
+    createMany?: CategoriaEmJogosCreateManyJogoInputEnvelope
+    connect?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
   }
 
   export type CompraCreateNestedManyWithoutJogoInput = {
@@ -9550,11 +10840,11 @@ export namespace Prisma {
     connect?: CompraWhereUniqueInput | CompraWhereUniqueInput[]
   }
 
-  export type CategoriaUncheckedCreateNestedManyWithoutJogoInput = {
-    create?: XOR<CategoriaCreateWithoutJogoInput, CategoriaUncheckedCreateWithoutJogoInput> | CategoriaCreateWithoutJogoInput[] | CategoriaUncheckedCreateWithoutJogoInput[]
-    connectOrCreate?: CategoriaCreateOrConnectWithoutJogoInput | CategoriaCreateOrConnectWithoutJogoInput[]
-    createMany?: CategoriaCreateManyJogoInputEnvelope
-    connect?: CategoriaWhereUniqueInput | CategoriaWhereUniqueInput[]
+  export type CategoriaEmJogosUncheckedCreateNestedManyWithoutJogoInput = {
+    create?: XOR<CategoriaEmJogosCreateWithoutJogoInput, CategoriaEmJogosUncheckedCreateWithoutJogoInput> | CategoriaEmJogosCreateWithoutJogoInput[] | CategoriaEmJogosUncheckedCreateWithoutJogoInput[]
+    connectOrCreate?: CategoriaEmJogosCreateOrConnectWithoutJogoInput | CategoriaEmJogosCreateOrConnectWithoutJogoInput[]
+    createMany?: CategoriaEmJogosCreateManyJogoInputEnvelope
+    connect?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
   }
 
   export type CompraUncheckedCreateNestedManyWithoutJogoInput = {
@@ -9572,18 +10862,18 @@ export namespace Prisma {
     divide?: number
   }
 
-  export type CategoriaUpdateManyWithoutJogoNestedInput = {
-    create?: XOR<CategoriaCreateWithoutJogoInput, CategoriaUncheckedCreateWithoutJogoInput> | CategoriaCreateWithoutJogoInput[] | CategoriaUncheckedCreateWithoutJogoInput[]
-    connectOrCreate?: CategoriaCreateOrConnectWithoutJogoInput | CategoriaCreateOrConnectWithoutJogoInput[]
-    upsert?: CategoriaUpsertWithWhereUniqueWithoutJogoInput | CategoriaUpsertWithWhereUniqueWithoutJogoInput[]
-    createMany?: CategoriaCreateManyJogoInputEnvelope
-    set?: CategoriaWhereUniqueInput | CategoriaWhereUniqueInput[]
-    disconnect?: CategoriaWhereUniqueInput | CategoriaWhereUniqueInput[]
-    delete?: CategoriaWhereUniqueInput | CategoriaWhereUniqueInput[]
-    connect?: CategoriaWhereUniqueInput | CategoriaWhereUniqueInput[]
-    update?: CategoriaUpdateWithWhereUniqueWithoutJogoInput | CategoriaUpdateWithWhereUniqueWithoutJogoInput[]
-    updateMany?: CategoriaUpdateManyWithWhereWithoutJogoInput | CategoriaUpdateManyWithWhereWithoutJogoInput[]
-    deleteMany?: CategoriaScalarWhereInput | CategoriaScalarWhereInput[]
+  export type CategoriaEmJogosUpdateManyWithoutJogoNestedInput = {
+    create?: XOR<CategoriaEmJogosCreateWithoutJogoInput, CategoriaEmJogosUncheckedCreateWithoutJogoInput> | CategoriaEmJogosCreateWithoutJogoInput[] | CategoriaEmJogosUncheckedCreateWithoutJogoInput[]
+    connectOrCreate?: CategoriaEmJogosCreateOrConnectWithoutJogoInput | CategoriaEmJogosCreateOrConnectWithoutJogoInput[]
+    upsert?: CategoriaEmJogosUpsertWithWhereUniqueWithoutJogoInput | CategoriaEmJogosUpsertWithWhereUniqueWithoutJogoInput[]
+    createMany?: CategoriaEmJogosCreateManyJogoInputEnvelope
+    set?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
+    disconnect?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
+    delete?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
+    connect?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
+    update?: CategoriaEmJogosUpdateWithWhereUniqueWithoutJogoInput | CategoriaEmJogosUpdateWithWhereUniqueWithoutJogoInput[]
+    updateMany?: CategoriaEmJogosUpdateManyWithWhereWithoutJogoInput | CategoriaEmJogosUpdateManyWithWhereWithoutJogoInput[]
+    deleteMany?: CategoriaEmJogosScalarWhereInput | CategoriaEmJogosScalarWhereInput[]
   }
 
   export type CompraUpdateManyWithoutJogoNestedInput = {
@@ -9608,18 +10898,18 @@ export namespace Prisma {
     divide?: number
   }
 
-  export type CategoriaUncheckedUpdateManyWithoutJogoNestedInput = {
-    create?: XOR<CategoriaCreateWithoutJogoInput, CategoriaUncheckedCreateWithoutJogoInput> | CategoriaCreateWithoutJogoInput[] | CategoriaUncheckedCreateWithoutJogoInput[]
-    connectOrCreate?: CategoriaCreateOrConnectWithoutJogoInput | CategoriaCreateOrConnectWithoutJogoInput[]
-    upsert?: CategoriaUpsertWithWhereUniqueWithoutJogoInput | CategoriaUpsertWithWhereUniqueWithoutJogoInput[]
-    createMany?: CategoriaCreateManyJogoInputEnvelope
-    set?: CategoriaWhereUniqueInput | CategoriaWhereUniqueInput[]
-    disconnect?: CategoriaWhereUniqueInput | CategoriaWhereUniqueInput[]
-    delete?: CategoriaWhereUniqueInput | CategoriaWhereUniqueInput[]
-    connect?: CategoriaWhereUniqueInput | CategoriaWhereUniqueInput[]
-    update?: CategoriaUpdateWithWhereUniqueWithoutJogoInput | CategoriaUpdateWithWhereUniqueWithoutJogoInput[]
-    updateMany?: CategoriaUpdateManyWithWhereWithoutJogoInput | CategoriaUpdateManyWithWhereWithoutJogoInput[]
-    deleteMany?: CategoriaScalarWhereInput | CategoriaScalarWhereInput[]
+  export type CategoriaEmJogosUncheckedUpdateManyWithoutJogoNestedInput = {
+    create?: XOR<CategoriaEmJogosCreateWithoutJogoInput, CategoriaEmJogosUncheckedCreateWithoutJogoInput> | CategoriaEmJogosCreateWithoutJogoInput[] | CategoriaEmJogosUncheckedCreateWithoutJogoInput[]
+    connectOrCreate?: CategoriaEmJogosCreateOrConnectWithoutJogoInput | CategoriaEmJogosCreateOrConnectWithoutJogoInput[]
+    upsert?: CategoriaEmJogosUpsertWithWhereUniqueWithoutJogoInput | CategoriaEmJogosUpsertWithWhereUniqueWithoutJogoInput[]
+    createMany?: CategoriaEmJogosCreateManyJogoInputEnvelope
+    set?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
+    disconnect?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
+    delete?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
+    connect?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
+    update?: CategoriaEmJogosUpdateWithWhereUniqueWithoutJogoInput | CategoriaEmJogosUpdateWithWhereUniqueWithoutJogoInput[]
+    updateMany?: CategoriaEmJogosUpdateManyWithWhereWithoutJogoInput | CategoriaEmJogosUpdateManyWithWhereWithoutJogoInput[]
+    deleteMany?: CategoriaEmJogosScalarWhereInput | CategoriaEmJogosScalarWhereInput[]
   }
 
   export type CompraUncheckedUpdateManyWithoutJogoNestedInput = {
@@ -9636,10 +10926,58 @@ export namespace Prisma {
     deleteMany?: CompraScalarWhereInput | CompraScalarWhereInput[]
   }
 
+  export type CategoriaEmJogosCreateNestedManyWithoutCategoriaInput = {
+    create?: XOR<CategoriaEmJogosCreateWithoutCategoriaInput, CategoriaEmJogosUncheckedCreateWithoutCategoriaInput> | CategoriaEmJogosCreateWithoutCategoriaInput[] | CategoriaEmJogosUncheckedCreateWithoutCategoriaInput[]
+    connectOrCreate?: CategoriaEmJogosCreateOrConnectWithoutCategoriaInput | CategoriaEmJogosCreateOrConnectWithoutCategoriaInput[]
+    createMany?: CategoriaEmJogosCreateManyCategoriaInputEnvelope
+    connect?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
+  }
+
+  export type CategoriaEmJogosUncheckedCreateNestedManyWithoutCategoriaInput = {
+    create?: XOR<CategoriaEmJogosCreateWithoutCategoriaInput, CategoriaEmJogosUncheckedCreateWithoutCategoriaInput> | CategoriaEmJogosCreateWithoutCategoriaInput[] | CategoriaEmJogosUncheckedCreateWithoutCategoriaInput[]
+    connectOrCreate?: CategoriaEmJogosCreateOrConnectWithoutCategoriaInput | CategoriaEmJogosCreateOrConnectWithoutCategoriaInput[]
+    createMany?: CategoriaEmJogosCreateManyCategoriaInputEnvelope
+    connect?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
+  }
+
+  export type CategoriaEmJogosUpdateManyWithoutCategoriaNestedInput = {
+    create?: XOR<CategoriaEmJogosCreateWithoutCategoriaInput, CategoriaEmJogosUncheckedCreateWithoutCategoriaInput> | CategoriaEmJogosCreateWithoutCategoriaInput[] | CategoriaEmJogosUncheckedCreateWithoutCategoriaInput[]
+    connectOrCreate?: CategoriaEmJogosCreateOrConnectWithoutCategoriaInput | CategoriaEmJogosCreateOrConnectWithoutCategoriaInput[]
+    upsert?: CategoriaEmJogosUpsertWithWhereUniqueWithoutCategoriaInput | CategoriaEmJogosUpsertWithWhereUniqueWithoutCategoriaInput[]
+    createMany?: CategoriaEmJogosCreateManyCategoriaInputEnvelope
+    set?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
+    disconnect?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
+    delete?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
+    connect?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
+    update?: CategoriaEmJogosUpdateWithWhereUniqueWithoutCategoriaInput | CategoriaEmJogosUpdateWithWhereUniqueWithoutCategoriaInput[]
+    updateMany?: CategoriaEmJogosUpdateManyWithWhereWithoutCategoriaInput | CategoriaEmJogosUpdateManyWithWhereWithoutCategoriaInput[]
+    deleteMany?: CategoriaEmJogosScalarWhereInput | CategoriaEmJogosScalarWhereInput[]
+  }
+
+  export type CategoriaEmJogosUncheckedUpdateManyWithoutCategoriaNestedInput = {
+    create?: XOR<CategoriaEmJogosCreateWithoutCategoriaInput, CategoriaEmJogosUncheckedCreateWithoutCategoriaInput> | CategoriaEmJogosCreateWithoutCategoriaInput[] | CategoriaEmJogosUncheckedCreateWithoutCategoriaInput[]
+    connectOrCreate?: CategoriaEmJogosCreateOrConnectWithoutCategoriaInput | CategoriaEmJogosCreateOrConnectWithoutCategoriaInput[]
+    upsert?: CategoriaEmJogosUpsertWithWhereUniqueWithoutCategoriaInput | CategoriaEmJogosUpsertWithWhereUniqueWithoutCategoriaInput[]
+    createMany?: CategoriaEmJogosCreateManyCategoriaInputEnvelope
+    set?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
+    disconnect?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
+    delete?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
+    connect?: CategoriaEmJogosWhereUniqueInput | CategoriaEmJogosWhereUniqueInput[]
+    update?: CategoriaEmJogosUpdateWithWhereUniqueWithoutCategoriaInput | CategoriaEmJogosUpdateWithWhereUniqueWithoutCategoriaInput[]
+    updateMany?: CategoriaEmJogosUpdateManyWithWhereWithoutCategoriaInput | CategoriaEmJogosUpdateManyWithWhereWithoutCategoriaInput[]
+    deleteMany?: CategoriaEmJogosScalarWhereInput | CategoriaEmJogosScalarWhereInput[]
+  }
+
   export type JogoCreateNestedOneWithoutCategoriasInput = {
     create?: XOR<JogoCreateWithoutCategoriasInput, JogoUncheckedCreateWithoutCategoriasInput>
     connectOrCreate?: JogoCreateOrConnectWithoutCategoriasInput
     connect?: JogoWhereUniqueInput
+  }
+
+  export type CategoriaCreateNestedOneWithoutJogosInput = {
+    create?: XOR<CategoriaCreateWithoutJogosInput, CategoriaUncheckedCreateWithoutJogosInput>
+    connectOrCreate?: CategoriaCreateOrConnectWithoutJogosInput
+    connect?: CategoriaWhereUniqueInput
   }
 
   export type JogoUpdateOneRequiredWithoutCategoriasNestedInput = {
@@ -9648,6 +10986,14 @@ export namespace Prisma {
     upsert?: JogoUpsertWithoutCategoriasInput
     connect?: JogoWhereUniqueInput
     update?: XOR<XOR<JogoUpdateToOneWithWhereWithoutCategoriasInput, JogoUpdateWithoutCategoriasInput>, JogoUncheckedUpdateWithoutCategoriasInput>
+  }
+
+  export type CategoriaUpdateOneRequiredWithoutJogosNestedInput = {
+    create?: XOR<CategoriaCreateWithoutJogosInput, CategoriaUncheckedCreateWithoutJogosInput>
+    connectOrCreate?: CategoriaCreateOrConnectWithoutJogosInput
+    upsert?: CategoriaUpsertWithoutJogosInput
+    connect?: CategoriaWhereUniqueInput
+    update?: XOR<XOR<CategoriaUpdateToOneWithWhereWithoutJogosInput, CategoriaUpdateWithoutJogosInput>, CategoriaUncheckedUpdateWithoutJogosInput>
   }
 
   export type JogoCreateNestedOneWithoutComprasInput = {
@@ -10100,22 +11446,21 @@ export namespace Prisma {
     expiraEm?: DateTimeFilter<"Sessao"> | Date | string
   }
 
-  export type CategoriaCreateWithoutJogoInput = {
-    tipo: string
+  export type CategoriaEmJogosCreateWithoutJogoInput = {
+    categoria: CategoriaCreateNestedOneWithoutJogosInput
   }
 
-  export type CategoriaUncheckedCreateWithoutJogoInput = {
-    id?: number
-    tipo: string
+  export type CategoriaEmJogosUncheckedCreateWithoutJogoInput = {
+    idCategoria: number
   }
 
-  export type CategoriaCreateOrConnectWithoutJogoInput = {
-    where: CategoriaWhereUniqueInput
-    create: XOR<CategoriaCreateWithoutJogoInput, CategoriaUncheckedCreateWithoutJogoInput>
+  export type CategoriaEmJogosCreateOrConnectWithoutJogoInput = {
+    where: CategoriaEmJogosWhereUniqueInput
+    create: XOR<CategoriaEmJogosCreateWithoutJogoInput, CategoriaEmJogosUncheckedCreateWithoutJogoInput>
   }
 
-  export type CategoriaCreateManyJogoInputEnvelope = {
-    data: CategoriaCreateManyJogoInput | CategoriaCreateManyJogoInput[]
+  export type CategoriaEmJogosCreateManyJogoInputEnvelope = {
+    data: CategoriaEmJogosCreateManyJogoInput | CategoriaEmJogosCreateManyJogoInput[]
   }
 
   export type CompraCreateWithoutJogoInput = {
@@ -10137,29 +11482,28 @@ export namespace Prisma {
     data: CompraCreateManyJogoInput | CompraCreateManyJogoInput[]
   }
 
-  export type CategoriaUpsertWithWhereUniqueWithoutJogoInput = {
-    where: CategoriaWhereUniqueInput
-    update: XOR<CategoriaUpdateWithoutJogoInput, CategoriaUncheckedUpdateWithoutJogoInput>
-    create: XOR<CategoriaCreateWithoutJogoInput, CategoriaUncheckedCreateWithoutJogoInput>
+  export type CategoriaEmJogosUpsertWithWhereUniqueWithoutJogoInput = {
+    where: CategoriaEmJogosWhereUniqueInput
+    update: XOR<CategoriaEmJogosUpdateWithoutJogoInput, CategoriaEmJogosUncheckedUpdateWithoutJogoInput>
+    create: XOR<CategoriaEmJogosCreateWithoutJogoInput, CategoriaEmJogosUncheckedCreateWithoutJogoInput>
   }
 
-  export type CategoriaUpdateWithWhereUniqueWithoutJogoInput = {
-    where: CategoriaWhereUniqueInput
-    data: XOR<CategoriaUpdateWithoutJogoInput, CategoriaUncheckedUpdateWithoutJogoInput>
+  export type CategoriaEmJogosUpdateWithWhereUniqueWithoutJogoInput = {
+    where: CategoriaEmJogosWhereUniqueInput
+    data: XOR<CategoriaEmJogosUpdateWithoutJogoInput, CategoriaEmJogosUncheckedUpdateWithoutJogoInput>
   }
 
-  export type CategoriaUpdateManyWithWhereWithoutJogoInput = {
-    where: CategoriaScalarWhereInput
-    data: XOR<CategoriaUpdateManyMutationInput, CategoriaUncheckedUpdateManyWithoutJogoInput>
+  export type CategoriaEmJogosUpdateManyWithWhereWithoutJogoInput = {
+    where: CategoriaEmJogosScalarWhereInput
+    data: XOR<CategoriaEmJogosUpdateManyMutationInput, CategoriaEmJogosUncheckedUpdateManyWithoutJogoInput>
   }
 
-  export type CategoriaScalarWhereInput = {
-    AND?: CategoriaScalarWhereInput | CategoriaScalarWhereInput[]
-    OR?: CategoriaScalarWhereInput[]
-    NOT?: CategoriaScalarWhereInput | CategoriaScalarWhereInput[]
-    id?: IntFilter<"Categoria"> | number
-    tipo?: StringFilter<"Categoria"> | string
-    idJogo?: IntFilter<"Categoria"> | number
+  export type CategoriaEmJogosScalarWhereInput = {
+    AND?: CategoriaEmJogosScalarWhereInput | CategoriaEmJogosScalarWhereInput[]
+    OR?: CategoriaEmJogosScalarWhereInput[]
+    NOT?: CategoriaEmJogosScalarWhereInput | CategoriaEmJogosScalarWhereInput[]
+    idJogo?: IntFilter<"CategoriaEmJogos"> | number
+    idCategoria?: IntFilter<"CategoriaEmJogos"> | number
   }
 
   export type CompraUpsertWithWhereUniqueWithoutJogoInput = {
@@ -10176,6 +11520,39 @@ export namespace Prisma {
   export type CompraUpdateManyWithWhereWithoutJogoInput = {
     where: CompraScalarWhereInput
     data: XOR<CompraUpdateManyMutationInput, CompraUncheckedUpdateManyWithoutJogoInput>
+  }
+
+  export type CategoriaEmJogosCreateWithoutCategoriaInput = {
+    jogo: JogoCreateNestedOneWithoutCategoriasInput
+  }
+
+  export type CategoriaEmJogosUncheckedCreateWithoutCategoriaInput = {
+    idJogo: number
+  }
+
+  export type CategoriaEmJogosCreateOrConnectWithoutCategoriaInput = {
+    where: CategoriaEmJogosWhereUniqueInput
+    create: XOR<CategoriaEmJogosCreateWithoutCategoriaInput, CategoriaEmJogosUncheckedCreateWithoutCategoriaInput>
+  }
+
+  export type CategoriaEmJogosCreateManyCategoriaInputEnvelope = {
+    data: CategoriaEmJogosCreateManyCategoriaInput | CategoriaEmJogosCreateManyCategoriaInput[]
+  }
+
+  export type CategoriaEmJogosUpsertWithWhereUniqueWithoutCategoriaInput = {
+    where: CategoriaEmJogosWhereUniqueInput
+    update: XOR<CategoriaEmJogosUpdateWithoutCategoriaInput, CategoriaEmJogosUncheckedUpdateWithoutCategoriaInput>
+    create: XOR<CategoriaEmJogosCreateWithoutCategoriaInput, CategoriaEmJogosUncheckedCreateWithoutCategoriaInput>
+  }
+
+  export type CategoriaEmJogosUpdateWithWhereUniqueWithoutCategoriaInput = {
+    where: CategoriaEmJogosWhereUniqueInput
+    data: XOR<CategoriaEmJogosUpdateWithoutCategoriaInput, CategoriaEmJogosUncheckedUpdateWithoutCategoriaInput>
+  }
+
+  export type CategoriaEmJogosUpdateManyWithWhereWithoutCategoriaInput = {
+    where: CategoriaEmJogosScalarWhereInput
+    data: XOR<CategoriaEmJogosUpdateManyMutationInput, CategoriaEmJogosUncheckedUpdateManyWithoutCategoriaInput>
   }
 
   export type JogoCreateWithoutCategoriasInput = {
@@ -10198,6 +11575,20 @@ export namespace Prisma {
   export type JogoCreateOrConnectWithoutCategoriasInput = {
     where: JogoWhereUniqueInput
     create: XOR<JogoCreateWithoutCategoriasInput, JogoUncheckedCreateWithoutCategoriasInput>
+  }
+
+  export type CategoriaCreateWithoutJogosInput = {
+    nome: string
+  }
+
+  export type CategoriaUncheckedCreateWithoutJogosInput = {
+    id?: number
+    nome: string
+  }
+
+  export type CategoriaCreateOrConnectWithoutJogosInput = {
+    where: CategoriaWhereUniqueInput
+    create: XOR<CategoriaCreateWithoutJogosInput, CategoriaUncheckedCreateWithoutJogosInput>
   }
 
   export type JogoUpsertWithoutCategoriasInput = {
@@ -10228,12 +11619,32 @@ export namespace Prisma {
     compras?: CompraUncheckedUpdateManyWithoutJogoNestedInput
   }
 
+  export type CategoriaUpsertWithoutJogosInput = {
+    update: XOR<CategoriaUpdateWithoutJogosInput, CategoriaUncheckedUpdateWithoutJogosInput>
+    create: XOR<CategoriaCreateWithoutJogosInput, CategoriaUncheckedCreateWithoutJogosInput>
+    where?: CategoriaWhereInput
+  }
+
+  export type CategoriaUpdateToOneWithWhereWithoutJogosInput = {
+    where?: CategoriaWhereInput
+    data: XOR<CategoriaUpdateWithoutJogosInput, CategoriaUncheckedUpdateWithoutJogosInput>
+  }
+
+  export type CategoriaUpdateWithoutJogosInput = {
+    nome?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type CategoriaUncheckedUpdateWithoutJogosInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nome?: StringFieldUpdateOperationsInput | string
+  }
+
   export type JogoCreateWithoutComprasInput = {
     titulo: string
     descricao: string
     imagemLink: string
     preco: number
-    categorias?: CategoriaCreateNestedManyWithoutJogoInput
+    categorias?: CategoriaEmJogosCreateNestedManyWithoutJogoInput
   }
 
   export type JogoUncheckedCreateWithoutComprasInput = {
@@ -10242,7 +11653,7 @@ export namespace Prisma {
     descricao: string
     imagemLink: string
     preco: number
-    categorias?: CategoriaUncheckedCreateNestedManyWithoutJogoInput
+    categorias?: CategoriaEmJogosUncheckedCreateNestedManyWithoutJogoInput
   }
 
   export type JogoCreateOrConnectWithoutComprasInput = {
@@ -10293,7 +11704,7 @@ export namespace Prisma {
     descricao?: StringFieldUpdateOperationsInput | string
     imagemLink?: StringFieldUpdateOperationsInput | string
     preco?: FloatFieldUpdateOperationsInput | number
-    categorias?: CategoriaUpdateManyWithoutJogoNestedInput
+    categorias?: CategoriaEmJogosUpdateManyWithoutJogoNestedInput
   }
 
   export type JogoUncheckedUpdateWithoutComprasInput = {
@@ -10302,7 +11713,7 @@ export namespace Prisma {
     descricao?: StringFieldUpdateOperationsInput | string
     imagemLink?: StringFieldUpdateOperationsInput | string
     preco?: FloatFieldUpdateOperationsInput | number
-    categorias?: CategoriaUncheckedUpdateManyWithoutJogoNestedInput
+    categorias?: CategoriaEmJogosUncheckedUpdateManyWithoutJogoNestedInput
   }
 
   export type UsuarioUpsertWithoutComprasInput = {
@@ -10562,9 +11973,8 @@ export namespace Prisma {
     expiraEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type CategoriaCreateManyJogoInput = {
-    id?: number
-    tipo: string
+  export type CategoriaEmJogosCreateManyJogoInput = {
+    idCategoria: number
   }
 
   export type CompraCreateManyJogoInput = {
@@ -10572,18 +11982,16 @@ export namespace Prisma {
     finalizada?: boolean
   }
 
-  export type CategoriaUpdateWithoutJogoInput = {
-    tipo?: StringFieldUpdateOperationsInput | string
+  export type CategoriaEmJogosUpdateWithoutJogoInput = {
+    categoria?: CategoriaUpdateOneRequiredWithoutJogosNestedInput
   }
 
-  export type CategoriaUncheckedUpdateWithoutJogoInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    tipo?: StringFieldUpdateOperationsInput | string
+  export type CategoriaEmJogosUncheckedUpdateWithoutJogoInput = {
+    idCategoria?: IntFieldUpdateOperationsInput | number
   }
 
-  export type CategoriaUncheckedUpdateManyWithoutJogoInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    tipo?: StringFieldUpdateOperationsInput | string
+  export type CategoriaEmJogosUncheckedUpdateManyWithoutJogoInput = {
+    idCategoria?: IntFieldUpdateOperationsInput | number
   }
 
   export type CompraUpdateWithoutJogoInput = {
@@ -10599,6 +12007,22 @@ export namespace Prisma {
   export type CompraUncheckedUpdateManyWithoutJogoInput = {
     idComprador?: StringFieldUpdateOperationsInput | string
     finalizada?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type CategoriaEmJogosCreateManyCategoriaInput = {
+    idJogo: number
+  }
+
+  export type CategoriaEmJogosUpdateWithoutCategoriaInput = {
+    jogo?: JogoUpdateOneRequiredWithoutCategoriasNestedInput
+  }
+
+  export type CategoriaEmJogosUncheckedUpdateWithoutCategoriaInput = {
+    idJogo?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CategoriaEmJogosUncheckedUpdateManyWithoutCategoriaInput = {
+    idJogo?: IntFieldUpdateOperationsInput | number
   }
 
 

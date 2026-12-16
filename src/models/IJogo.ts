@@ -4,4 +4,5 @@ export interface IJogo {
     descricao: string,
     imagemLink: string,
     preco: number,
+    categorias: string[]
 }
