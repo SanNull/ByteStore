@@ -90,15 +90,6 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
-exports.Prisma.UsuarioScalarFieldEnum = {
-  id: 'id',
-  email: 'email',
-  emailVerificado: 'emailVerificado',
-  nome: 'nome',
-  criadoEm: 'criadoEm',
-  admin: 'admin'
-};
-
 exports.Prisma.JogoScalarFieldEnum = {
   id: 'id',
   titulo: 'titulo',
@@ -123,27 +114,43 @@ exports.Prisma.CompraScalarFieldEnum = {
   finalizada: 'finalizada'
 };
 
-exports.Prisma.ContaScalarFieldEnum = {
+exports.Prisma.AccountScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  tipo: 'tipo',
-  provedor: 'provedor',
-  provedorContaId: 'provedorContaId',
-  tokenRefresh: 'tokenRefresh',
-  tokenAcesso: 'tokenAcesso',
-  tokenTipo: 'tokenTipo',
-  idToken: 'idToken',
-  estadoSessao: 'estadoSessao',
-  expiraEm: 'expiraEm',
-  escopo: 'escopo',
-  refreshExpirarTokenEm: 'refreshExpirarTokenEm'
+  type: 'type',
+  provider: 'provider',
+  providerAccountId: 'providerAccountId',
+  refresh_token: 'refresh_token',
+  access_token: 'access_token',
+  expires_at: 'expires_at',
+  token_type: 'token_type',
+  scope: 'scope',
+  id_token: 'id_token',
+  session_state: 'session_state',
+  refresh_token_expires_in: 'refresh_token_expires_in'
 };
 
-exports.Prisma.SessaoScalarFieldEnum = {
+exports.Prisma.SessionScalarFieldEnum = {
   id: 'id',
-  tokenSessao: 'tokenSessao',
+  sessionToken: 'sessionToken',
   userId: 'userId',
-  expiraEm: 'expiraEm'
+  expires: 'expires'
+};
+
+exports.Prisma.UserScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  emailVerified: 'emailVerified',
+  image: 'image',
+  createdAt: 'createdAt',
+  admin: 'admin'
+};
+
+exports.Prisma.VerificationTokenScalarFieldEnum = {
+  identifier: 'identifier',
+  token: 'token',
+  expires: 'expires'
 };
 
 exports.Prisma.SortOrder = {
@@ -158,13 +165,14 @@ exports.Prisma.NullsOrder = {
 
 
 exports.Prisma.ModelName = {
-  Usuario: 'Usuario',
   Jogo: 'Jogo',
   Categoria: 'Categoria',
   CategoriaEmJogos: 'CategoriaEmJogos',
   Compra: 'Compra',
-  Conta: 'Conta',
-  Sessao: 'Sessao'
+  Account: 'Account',
+  Session: 'Session',
+  User: 'User',
+  VerificationToken: 'VerificationToken'
 };
 /**
  * Create the Client
@@ -213,13 +221,13 @@ const config = {
       }
     }
   },
-  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../generated/prisma\"\n}\n\ndatasource db {\n  provider = \"sqlite\"\n  // NOTE: When using mysql or sqlserver, uncomment the @db.Text annotations in model Account below\n  // Further reading:\n  // https://next-auth.js.org/adapters/prisma#create-the-prisma-schema\n  // https://www.prisma.io/docs/reference/api-reference/prisma-schema-reference#string\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel Usuario {\n  id              String    @id @default(cuid())\n  email           String    @unique\n  emailVerificado DateTime?\n  nome            String\n  criadoEm        DateTime  @default(now())\n  admin           Boolean   @default(false)\n  compras         Compra[]\n  contas          Conta[]\n  sessoes         Sessao[]\n}\n\nmodel Jogo {\n  id         Int                @id @default(autoincrement())\n  titulo     String\n  descricao  String\n  imagemLink String\n  categorias CategoriaEmJogos[]\n  preco      Float\n  compras    Compra[]\n}\n\nmodel Categoria {\n  id    Int                @id @default(autoincrement())\n  nome  String             @unique\n  jogos CategoriaEmJogos[]\n}\n\nmodel CategoriaEmJogos {\n  idJogo      Int\n  idCategoria Int\n  jogo        Jogo      @relation(fields: [idJogo], references: [id])\n  categoria   Categoria @relation(fields: [idCategoria], references: [id])\n\n  @@id([idJogo, idCategoria])\n}\n\nmodel Compra {\n  idComprador String  @id\n  idJogo      Int\n  finalizada  Boolean @default(false)\n  jogo        Jogo    @relation(fields: [idJogo], references: [id])\n  usuario     Usuario @relation(fields: [idComprador], references: [id])\n}\n\nmodel Conta {\n  id                    String  @id @default(cuid())\n  userId                String\n  tipo                  String\n  provedor              String\n  provedorContaId       String\n  tokenRefresh          String?\n  tokenAcesso           String?\n  tokenTipo             String?\n  idToken               String?\n  estadoSessao          String?\n  expiraEm              Int?\n  escopo                String?\n  refreshExpirarTokenEm Int?\n  usuario               Usuario @relation(fields: [userId], references: [id], onDelete: Cascade)\n}\n\nmodel Sessao {\n  id          String   @id @default(cuid())\n  tokenSessao String   @unique\n  userId      String\n  expiraEm    DateTime\n  usuario     Usuario  @relation(fields: [userId], references: [id], onDelete: Cascade)\n}\n",
-  "inlineSchemaHash": "d159b260baeafcb1b7c960aaf961e49edf1b6875a1521997d2cb5bc6c26091a3",
+  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../generated/prisma\"\n}\n\ndatasource db {\n  provider = \"sqlite\"\n  // NOTE: When using mysql or sqlserver, uncomment the @db.Text annotations in model Account below\n  // Further reading:\n  // https://next-auth.js.org/adapters/prisma#create-the-prisma-schema\n  // https://www.prisma.io/docs/reference/api-reference/prisma-schema-reference#string\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel Jogo {\n  id         Int                @id @default(autoincrement())\n  titulo     String\n  descricao  String\n  imagemLink String\n  categorias CategoriaEmJogos[]\n  preco      Float\n  compras    Compra[]\n}\n\nmodel Categoria {\n  id    Int                @id @default(autoincrement())\n  nome  String             @unique\n  jogos CategoriaEmJogos[]\n}\n\nmodel CategoriaEmJogos {\n  idJogo      Int\n  idCategoria Int\n  jogo        Jogo      @relation(fields: [idJogo], references: [id])\n  categoria   Categoria @relation(fields: [idCategoria], references: [id])\n\n  @@id([idJogo, idCategoria])\n}\n\nmodel Compra {\n  idComprador String  @id\n  idJogo      Int\n  finalizada  Boolean @default(false)\n  jogo        Jogo    @relation(fields: [idJogo], references: [id])\n  usuario     User    @relation(fields: [idComprador], references: [id])\n}\n\n// Necessary for Next auth\nmodel Account {\n  id                       String  @id @default(cuid())\n  userId                   String\n  type                     String\n  provider                 String\n  providerAccountId        String\n  refresh_token            String? // @db.Text\n  access_token             String? // @db.Text\n  expires_at               Int?\n  token_type               String?\n  scope                    String?\n  id_token                 String? // @db.Text\n  session_state            String?\n  user                     User    @relation(fields: [userId], references: [id], onDelete: Cascade)\n  refresh_token_expires_in Int?\n\n  @@unique([provider, providerAccountId])\n}\n\nmodel Session {\n  id           String   @id @default(cuid())\n  sessionToken String   @unique\n  userId       String\n  expires      DateTime\n  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)\n}\n\nmodel User {\n  id            String    @id @default(cuid())\n  name          String?\n  email         String?   @unique\n  emailVerified DateTime?\n  image         String?\n  accounts      Account[]\n  sessions      Session[]\n  compras       Compra[]\n  createdAt     DateTime  @default(now())\n  admin         Boolean   @default(false)\n}\n\nmodel VerificationToken {\n  identifier String\n  token      String   @unique\n  expires    DateTime\n\n  @@unique([identifier, token])\n}\n",
+  "inlineSchemaHash": "b7553260966cd278e5ab2b1f7727c9deac63d4a69c3141b8b05af1b9f89c617c",
   "copyEngine": true
 }
 config.dirname = '/'
 
-config.runtimeDataModel = JSON.parse("{\"models\":{\"Usuario\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"emailVerificado\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"nome\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"criadoEm\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"admin\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"compras\",\"kind\":\"object\",\"type\":\"Compra\",\"relationName\":\"CompraToUsuario\"},{\"name\":\"contas\",\"kind\":\"object\",\"type\":\"Conta\",\"relationName\":\"ContaToUsuario\"},{\"name\":\"sessoes\",\"kind\":\"object\",\"type\":\"Sessao\",\"relationName\":\"SessaoToUsuario\"}],\"dbName\":null},\"Jogo\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"titulo\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"descricao\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"imagemLink\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"categorias\",\"kind\":\"object\",\"type\":\"CategoriaEmJogos\",\"relationName\":\"CategoriaEmJogosToJogo\"},{\"name\":\"preco\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"compras\",\"kind\":\"object\",\"type\":\"Compra\",\"relationName\":\"CompraToJogo\"}],\"dbName\":null},\"Categoria\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"nome\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"jogos\",\"kind\":\"object\",\"type\":\"CategoriaEmJogos\",\"relationName\":\"CategoriaToCategoriaEmJogos\"}],\"dbName\":null},\"CategoriaEmJogos\":{\"fields\":[{\"name\":\"idJogo\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"idCategoria\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"jogo\",\"kind\":\"object\",\"type\":\"Jogo\",\"relationName\":\"CategoriaEmJogosToJogo\"},{\"name\":\"categoria\",\"kind\":\"object\",\"type\":\"Categoria\",\"relationName\":\"CategoriaToCategoriaEmJogos\"}],\"dbName\":null},\"Compra\":{\"fields\":[{\"name\":\"idComprador\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"idJogo\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"finalizada\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"jogo\",\"kind\":\"object\",\"type\":\"Jogo\",\"relationName\":\"CompraToJogo\"},{\"name\":\"usuario\",\"kind\":\"object\",\"type\":\"Usuario\",\"relationName\":\"CompraToUsuario\"}],\"dbName\":null},\"Conta\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tipo\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"provedor\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"provedorContaId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tokenRefresh\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tokenAcesso\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tokenTipo\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"idToken\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"estadoSessao\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"expiraEm\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"escopo\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"refreshExpirarTokenEm\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"usuario\",\"kind\":\"object\",\"type\":\"Usuario\",\"relationName\":\"ContaToUsuario\"}],\"dbName\":null},\"Sessao\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tokenSessao\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"expiraEm\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"usuario\",\"kind\":\"object\",\"type\":\"Usuario\",\"relationName\":\"SessaoToUsuario\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"Jogo\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"titulo\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"descricao\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"imagemLink\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"categorias\",\"kind\":\"object\",\"type\":\"CategoriaEmJogos\",\"relationName\":\"CategoriaEmJogosToJogo\"},{\"name\":\"preco\",\"kind\":\"scalar\",\"type\":\"Float\"},{\"name\":\"compras\",\"kind\":\"object\",\"type\":\"Compra\",\"relationName\":\"CompraToJogo\"}],\"dbName\":null},\"Categoria\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"nome\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"jogos\",\"kind\":\"object\",\"type\":\"CategoriaEmJogos\",\"relationName\":\"CategoriaToCategoriaEmJogos\"}],\"dbName\":null},\"CategoriaEmJogos\":{\"fields\":[{\"name\":\"idJogo\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"idCategoria\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"jogo\",\"kind\":\"object\",\"type\":\"Jogo\",\"relationName\":\"CategoriaEmJogosToJogo\"},{\"name\":\"categoria\",\"kind\":\"object\",\"type\":\"Categoria\",\"relationName\":\"CategoriaToCategoriaEmJogos\"}],\"dbName\":null},\"Compra\":{\"fields\":[{\"name\":\"idComprador\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"idJogo\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"finalizada\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"jogo\",\"kind\":\"object\",\"type\":\"Jogo\",\"relationName\":\"CompraToJogo\"},{\"name\":\"usuario\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"CompraToUser\"}],\"dbName\":null},\"Account\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"type\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"provider\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"providerAccountId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"refresh_token\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"access_token\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"expires_at\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"token_type\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"scope\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"id_token\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"session_state\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"AccountToUser\"},{\"name\":\"refresh_token_expires_in\",\"kind\":\"scalar\",\"type\":\"Int\"}],\"dbName\":null},\"Session\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"sessionToken\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"expires\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"SessionToUser\"}],\"dbName\":null},\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"emailVerified\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"image\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"accounts\",\"kind\":\"object\",\"type\":\"Account\",\"relationName\":\"AccountToUser\"},{\"name\":\"sessions\",\"kind\":\"object\",\"type\":\"Session\",\"relationName\":\"SessionToUser\"},{\"name\":\"compras\",\"kind\":\"object\",\"type\":\"Compra\",\"relationName\":\"CompraToUser\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"admin\",\"kind\":\"scalar\",\"type\":\"Boolean\"}],\"dbName\":null},\"VerificationToken\":{\"fields\":[{\"name\":\"identifier\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"token\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"expires\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
 defineDmmfProperty(exports.Prisma, config.runtimeDataModel)
 config.engineWasm = {
   getRuntime: async () => require('./query_engine_bg.js'),

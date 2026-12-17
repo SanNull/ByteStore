@@ -118,15 +118,6 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
-exports.Prisma.UsuarioScalarFieldEnum = {
-  id: 'id',
-  email: 'email',
-  emailVerificado: 'emailVerificado',
-  nome: 'nome',
-  criadoEm: 'criadoEm',
-  admin: 'admin'
-};
-
 exports.Prisma.JogoScalarFieldEnum = {
   id: 'id',
   titulo: 'titulo',
@@ -151,27 +142,43 @@ exports.Prisma.CompraScalarFieldEnum = {
   finalizada: 'finalizada'
 };
 
-exports.Prisma.ContaScalarFieldEnum = {
+exports.Prisma.AccountScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  tipo: 'tipo',
-  provedor: 'provedor',
-  provedorContaId: 'provedorContaId',
-  tokenRefresh: 'tokenRefresh',
-  tokenAcesso: 'tokenAcesso',
-  tokenTipo: 'tokenTipo',
-  idToken: 'idToken',
-  estadoSessao: 'estadoSessao',
-  expiraEm: 'expiraEm',
-  escopo: 'escopo',
-  refreshExpirarTokenEm: 'refreshExpirarTokenEm'
+  type: 'type',
+  provider: 'provider',
+  providerAccountId: 'providerAccountId',
+  refresh_token: 'refresh_token',
+  access_token: 'access_token',
+  expires_at: 'expires_at',
+  token_type: 'token_type',
+  scope: 'scope',
+  id_token: 'id_token',
+  session_state: 'session_state',
+  refresh_token_expires_in: 'refresh_token_expires_in'
 };
 
-exports.Prisma.SessaoScalarFieldEnum = {
+exports.Prisma.SessionScalarFieldEnum = {
   id: 'id',
-  tokenSessao: 'tokenSessao',
+  sessionToken: 'sessionToken',
   userId: 'userId',
-  expiraEm: 'expiraEm'
+  expires: 'expires'
+};
+
+exports.Prisma.UserScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  emailVerified: 'emailVerified',
+  image: 'image',
+  createdAt: 'createdAt',
+  admin: 'admin'
+};
+
+exports.Prisma.VerificationTokenScalarFieldEnum = {
+  identifier: 'identifier',
+  token: 'token',
+  expires: 'expires'
 };
 
 exports.Prisma.SortOrder = {
@@ -186,13 +193,14 @@ exports.Prisma.NullsOrder = {
 
 
 exports.Prisma.ModelName = {
-  Usuario: 'Usuario',
   Jogo: 'Jogo',
   Categoria: 'Categoria',
   CategoriaEmJogos: 'CategoriaEmJogos',
   Compra: 'Compra',
-  Conta: 'Conta',
-  Sessao: 'Sessao'
+  Account: 'Account',
+  Session: 'Session',
+  User: 'User',
+  VerificationToken: 'VerificationToken'
 };
 
 /**
