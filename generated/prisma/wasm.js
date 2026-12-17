@@ -172,7 +172,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "/home/sat/Desktop/Projetos 2026/struct-app/generated/prisma",
+      "value": "C:\\Users\\sjoao\\Desktop\\struct\\projetoFINAL\\Struct-Projeto-Trainee\\generated\\prisma",
       "fromEnvVar": null
     },
     "config": {
@@ -181,17 +181,16 @@ const config = {
     "binaryTargets": [
       {
         "fromEnvVar": null,
-        "value": "debian-openssl-3.0.x",
+        "value": "windows",
         "native": true
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/home/sat/Desktop/Projetos 2026/struct-app/prisma/schema.prisma",
+    "sourceFilePath": "C:\\Users\\sjoao\\Desktop\\struct\\projetoFINAL\\Struct-Projeto-Trainee\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
-    "rootEnvPath": null,
-    "schemaEnvPath": "../../.env"
+    "rootEnvPath": null
   },
   "relativePath": "../../prisma",
   "clientVersion": "6.19.3",
@@ -200,6 +199,7 @@ const config = {
     "db"
   ],
   "activeProvider": "sqlite",
+  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {
