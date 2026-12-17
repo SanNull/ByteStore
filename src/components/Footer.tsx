@@ -8,7 +8,7 @@ export default function Footer() {
 
         <div>
           <h2 className="text-2xl font-bold text-white">
-            Byte<span className="text-indigo-400">Store</span>
+            Game<span className="text-indigo-400">Store</span>
           </h2>
 
           <p className="mt-3">
@@ -49,7 +49,7 @@ export default function Footer() {
       </div>
 
       <div className="mt-8 border-t border-slate-800 pt-6 text-center text-sm">
-        © 2026 ByteStore — Projeto acadêmico
+        © 2026 GameStore — Projeto acadêmico
       </div>
 
     </footer>

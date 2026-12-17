@@ -4,7 +4,7 @@ import { type Metadata } from "next";
 import { Geist } from "next/font/google";
 
 export const metadata: Metadata = {
-  title: "{ByteStore}",
+  title: "{GameStore}",
   description: "tudo no precinho pae",
   icons: [{ rel: "icon", url: "/favicon.ico" }],
 };
