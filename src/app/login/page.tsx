@@ -24,7 +24,7 @@ export default function LoginPage() {
           className="mt-8"
           action={async () => {
             "use server";
-            await signIn("google", { redirectTo: "/" });
+            await signIn("google", { redirectTo: "/home" });
           }}
         >
           <button
@@ -37,7 +37,7 @@ export default function LoginPage() {
 
         <div className="mt-8 text-center">
           <Link
-            href="/"
+            href="/home"
             className="text-sm text-slate-400 hover:text-white"
           >
             Voltar para a loja

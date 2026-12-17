@@ -67,7 +67,7 @@ export default function LandingPage() {
 
           <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
             <Link
-              href="/"
+              href="/home"
               className="rounded-lg bg-indigo-600 px-6 py-3 hover:bg-indigo-500"
             >
               Entrar na loja
@@ -164,7 +164,7 @@ export default function LandingPage() {
         </p>
 
         <Link
-          href="/"
+          href="/home"
           className="mt-8 inline-block rounded-lg bg-indigo-600 px-8 py-3 hover:bg-indigo-500"
         >
           Explorar a loja
