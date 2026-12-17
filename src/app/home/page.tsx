@@ -3,9 +3,12 @@ import Hero from "../../components/Hero";
 import GameCard from "../../components/GameCard";
 import Categories from "../../components/Categories";
 import Footer from "../../components/Footer";
-import { jogos } from "../../data/jogos";
+import { JogoCrud } from "../../crud/JogoCrud";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const jogos = (await JogoCrud().getJogos()).slice(0, 3);
   return (
     <div className="flex min-h-screen flex-col bg-slate-950 text-white">
       <Navbar />

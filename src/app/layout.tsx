@@ -1,5 +1,5 @@
 import "~/styles/globals.css";
-
+import { CartProvider } from "~/components/CartProvider";
 import { type Metadata } from "next";
 import { Geist } from "next/font/google";
 import { AuthProvider } from "~/components/authProvider";
@@ -19,10 +19,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable}`}>
+    <html lang="pt-BR" className={`${geist.variable}`}>
       <body>
         <AuthProvider>
-          {children}
+          <CartProvider>{children}</CartProvider>
         </AuthProvider>
       </body>
     </html>

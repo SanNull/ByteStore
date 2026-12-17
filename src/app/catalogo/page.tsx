@@ -1,9 +1,12 @@
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import GameCard from "../../components/GameCard";
-import { jogos } from "../../data/jogos";
+import { JogoCrud } from "../../crud/JogoCrud";
 
-export default function CatalogoPage() {
+export const dynamic = "force-dynamic";
+
+export default async function CatalogoPage() {
+  const jogos = await JogoCrud().getJogos();
   return (
     <div className="flex min-h-screen flex-col bg-slate-950 text-white">
       <Navbar />

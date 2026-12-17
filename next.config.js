@@ -5,6 +5,27 @@
 import "./src/env.js";
 
 /** @type {import("next").NextConfig} */
-const config = {};
+const config = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "thumb.wikimedia.org"
+      },
+      {
+        protocol: "https",
+        hostname: "images.igdb.com"
+      },
+      {
+        protocol: "https",
+        hostname: "encrypted-tbn0.gstatic.com"
+      },
+      {
+        protocol: "https",
+        hostname: "static.wikia.nocookie.net"
+      }
+    ]
+  }
+};
 
 export default config;
