@@ -22,7 +22,7 @@ export default function Footer() {
           </h3>
 
           <nav className="flex flex-col gap-2">
-            <Link href="/" className="hover:text-white">
+            <Link href="/home" className="hover:text-white">
               Início
             </Link>
 
