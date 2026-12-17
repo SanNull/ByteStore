@@ -9,9 +9,9 @@
 /coverage
 
 # database
-/prisma/db.sqlite
-/prisma/db.sqlite-journal
-db.sqlite
+#/prisma/db.sqlite
+#/prisma/db.sqlite-journal
+#db.sqlite
 
 # next.js
 /.next/
@@ -46,3 +46,4 @@ yarn-error.log*
 .idea
 
 clientsecret.json
+json_files
