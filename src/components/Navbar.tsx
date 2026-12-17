@@ -5,7 +5,7 @@ export default function Navbar() {
     <header className="bg-slate-900 px-8 py-4 text-white">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link href="/" className="text-2xl font-bold">
-          Game<span className="text-indigo-400">Store</span>
+          Byte<span className="text-indigo-400">Store</span>
         </Link>
 
         <nav className="flex items-center gap-6">

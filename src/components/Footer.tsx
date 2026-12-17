@@ -49,7 +49,7 @@ export default function Footer() {
       </div>
 
       <div className="mt-8 border-t border-slate-800 pt-6 text-center text-sm">
-        © 2026 GameStore — Projeto acadêmico
+        © 2026 ByteStore — Projeto acadêmico
       </div>
 
     </footer>
