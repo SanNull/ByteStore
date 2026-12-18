@@ -1,29 +1,13 @@
-# Create T3 App
+# ByteStore
 
-This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
+Com interface elegante e responsiva, a ByteStore é uma plataforma de distribuição de jogos comprometida na valorização da história dos vídeo games. ByteStore, além de ser uma plataforma de video games retrô, conecta diferentes gerações a experiências que marcaram a história dos video games, sendo um espaço de descoberta e reecontro, de nostalgia e novidade.
 
-## What's next? How do I make an app with this?
+A ByteStore é uma plataforma fictícia de distribuição de jogos retrô, criada em 9 dias para o Processo Seletivo da Struct de 2026/2.*
 
-We try to keep this project as simple as possible, so you can start with just the scaffolding we set up for you, and add additional things later when they become necessary.
+## Instruções
 
-If you are not familiar with the different technologies used in this project, please refer to the respective docs. If you still are in the wind, please join our [Discord](https://t3.gg/discord) and ask for help.
-
-- [Next.js](https://nextjs.org)
-- [NextAuth.js](https://next-auth.js.org)
-- [Prisma](https://prisma.io)
-- [Drizzle](https://orm.drizzle.team)
-- [Tailwind CSS](https://tailwindcss.com)
-- [tRPC](https://trpc.io)
-
-## Learn More
-
-To learn more about the [T3 Stack](https://create.t3.gg/), take a look at the following resources:
-
-- [Documentation](https://create.t3.gg/)
-- [Learn the T3 Stack](https://create.t3.gg/en/faq#what-learning-resources-are-currently-available) — Check out these awesome tutorials
-
-You can check out the [create-t3-app GitHub repository](https://github.com/t3-oss/create-t3-app) — your feedback and contributions are welcome!
-
-## How do I deploy this?
-
-Follow our deployment guides for [Vercel](https://create.t3.gg/en/deployment/vercel), [Netlify](https://create.t3.gg/en/deployment/netlify) and [Docker](https://create.t3.gg/en/deployment/docker) for more information.
+- Baixe o arquivo `.zip`
+- Extraia os componentes do arquivo
+- Abra o VsCode junto com a pasta extraída
+- Rode `npm install`
+- Rode `npm run dev`
