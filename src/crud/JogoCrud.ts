@@ -75,13 +75,27 @@ export function JogoCrud() {
     }
   }
 
-  async function getJogos() {
-    try {
-      const jogos = await db.jogo.findMany();
-      return jogos as IJogo[];
-    } catch (e) {
-      console.log("Error " + e);
-    }
+  async function getJogos(): Promise<IJogo[]> {
+    const registros = await db.jogo.findMany({
+      include: {
+        categorias: {
+          include: {
+            categoria: true
+          }
+        }
+      }
+    });
+
+    return registros.map((jogo) => ({
+      id: jogo.id,
+      titulo: jogo.titulo,
+      descricao: jogo.descricao,
+      imagemLink: jogo.imagemLink,
+      preco: jogo.preco,
+      categorias: jogo.categorias.map(
+        (item) => item.categoria.nome
+      )
+    }));
   }
 
   return { addJogo, getJogo, getJogos, removerJogo, updateJogo };

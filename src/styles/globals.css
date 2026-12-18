@@ -64,3 +64,11 @@
     }
   }
 }
+@theme {
+  --color-byte-bg: #091321;
+  --color-byte-panel: #142b46;
+  --color-byte-blue: #56b9ef;
+  --color-byte-orange: #ff9857;
+  --color-byte-border: #294864;
+  --color-byte-muted: #a7bacd;
+}

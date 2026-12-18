@@ -1,22 +1,31 @@
-
 import Link from "next/link";
 import { signIn } from "~/server/auth";
 
 export default function LoginPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-r from-slate-950 to-indigo-950 px-6 text-white">
+    <main className="bg-byte-bg relative isolate flex min-h-dvh items-center justify-center px-6 py-10 text-white">
 
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[url('/images/retro-hero.webp')] bg-cover bg-center"
+      />
 
-        <h1 className="text-center text-4xl font-bold">
-          Game<span className="text-indigo-400">Store</span>
+      <div
+        aria-hidden="true"
+        className="bg-byte-bg/75 absolute inset-0 -z-10"
+      />
+
+      <div className="border-byte-border bg-byte-panel/95 w-full max-w-md rounded-xl border p-8 shadow-2xl">
+        <h1 className="text-center font-mono text-4xl font-extrabold">
+          Byte<span className="text-byte-blue">Store</span>
+          <span className="text-byte-orange">.</span>
         </h1>
 
-        <h2 className="mt-8 text-center text-2xl font-bold">
+        <h2 className="mt-8 text-center font-mono text-2xl font-bold">
           Entrar na sua conta
         </h2>
 
-        <p className="mt-3 text-center text-slate-400">
+        <p className="text-byte-muted mt-3 text-center">
           Acesse sua conta para continuar explorando a loja.
         </p>
 
@@ -29,7 +38,7 @@ export default function LoginPage() {
         >
           <button
             type="submit"
-            className="w-full cursor-pointer rounded-lg bg-indigo-600 px-6 py-3 font-medium hover:bg-indigo-500"
+            className="bg-byte-blue text-byte-bg w-full cursor-pointer rounded-md px-6 py-3 font-bold transition-colors hover:bg-sky-300"
           >
             Entrar com Google
           </button>
@@ -38,14 +47,12 @@ export default function LoginPage() {
         <div className="mt-8 text-center">
           <Link
             href="/home"
-            className="text-sm text-slate-400 hover:text-white"
+            className="text-byte-muted hover:text-byte-blue text-sm transition-colors"
           >
             Voltar para a loja
           </Link>
         </div>
-
       </div>
-
     </main>
   );
 }
