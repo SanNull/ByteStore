@@ -111,7 +111,7 @@ export default function LandingPage() {
 
         <div className="order-1 flex justify-center md:order-2">
           <Image
-            src="/images/landing/merchant.png"
+            src="https://upload.wikimedia.org/wikipedia/pt/0/03/Super_Mario_Bros._box.png?utm_source=pt.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled"
             alt="Comerciante de Resident Evil 4"
             width={800}
             height={1000}
