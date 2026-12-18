@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 
 export default function UserMenu({ name }: { name: string }) {
@@ -26,13 +25,6 @@ export default function UserMenu({ name }: { name: string }) {
 
       {open && (
         <div className="absolute right-0 z-10 mt-2 w-48 rounded-lg bg-white py-2 text-slate-900 shadow-lg">
-          <Link
-            href="/perfil"
-            onClick={() => setOpen(false)}
-            className="block px-4 py-2 hover:bg-slate-100"
-          >
-            Meu perfil
-          </Link>
           <a
             href="../api/auth/signout"
             className="block px-4 py-2 hover:bg-slate-100"
