@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -44,16 +45,18 @@ export default function Navbar() {
 
         {/* Carrinho e conta */}
         <div className="flex flex-wrap items-center gap-4">
-          <button
-            type="button"
-            onClick={abrirCarrinho}
-            className="border-byte-border bg-byte-bg hover:border-byte-blue hover:text-byte-blue flex cursor-pointer items-center gap-2 rounded-md border px-4 py-2 font-medium transition"
-          >
-            🛒 Carrinho
-            <span className="bg-byte-orange text-byte-bg rounded-sm px-2 py-0.5 font-mono text-sm font-bold">
-              {itens.length}
-            </span>
-          </button>
+          {status === "authenticated" && session?.user && (
+            <button
+              type="button"
+              onClick={abrirCarrinho}
+              className="border-byte-border bg-byte-bg hover:border-byte-blue hover:text-byte-blue flex cursor-pointer items-center gap-2 rounded-md border px-4 py-2 font-medium transition"
+            >
+              🛒 Carrinho
+              <span className="bg-byte-orange text-byte-bg rounded-sm px-2 py-0.5 font-mono text-sm font-bold">
+                {itens.length}
+              </span>
+            </button>
+          )}
 
           {session?.user?.admin && (
             <Link

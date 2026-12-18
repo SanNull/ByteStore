@@ -1,11 +1,29 @@
+
 "use client";
 
 import type { IJogo } from "../models/IJogo";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 import { useCart } from "./CartProvider";
 
 export default function GameCard({ jogo }: { jogo: IJogo }) {
   const { adicionar } = useCart();
+  const { status } = useSession();
+  const router = useRouter();
+
+  function adicionarJogo() {
+    if (status === "loading") {
+      return;
+    }
+
+    if (status !== "authenticated") {
+      router.push("/login");
+      return;
+    }
+
+    adicionar(jogo);
+  }
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-byte-border bg-byte-panel transition-all hover:-translate-y-1 hover:border-byte-blue">
@@ -21,9 +39,9 @@ export default function GameCard({ jogo }: { jogo: IJogo }) {
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <h2 className="text-xl font-bold text-white">
+        <h3 className="text-xl font-bold text-white">
           {jogo.titulo}
-        </h2>
+        </h3>
 
         {/* Categorias do jogo */}
         <div className="mt-3 flex flex-wrap gap-2">
@@ -50,8 +68,9 @@ export default function GameCard({ jogo }: { jogo: IJogo }) {
 
         <button
           type="button"
-          className="mt-4 w-full cursor-pointer rounded-md bg-byte-blue px-4 py-3 font-bold text-byte-bg transition-colors hover:bg-sky-300"
-          onClick={() => adicionar(jogo)}
+          disabled={status === "loading"}
+          className="mt-4 w-full cursor-pointer rounded-md bg-byte-blue px-4 py-3 font-bold text-byte-bg transition-colors hover:bg-sky-300 disabled:cursor-not-allowed disabled:opacity-50"
+          onClick={adicionarJogo}
         >
           Adicionar ao carrinho
         </button>

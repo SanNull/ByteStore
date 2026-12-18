@@ -1,7 +1,7 @@
+
 import Navbar from "../../components/Navbar";
 import Hero from "../../components/Hero";
 import GameCard from "../../components/GameCard";
-import Categories from "../../components/Categories";
 import Footer from "../../components/Footer";
 import { JogoCrud } from "../../crud/JogoCrud";
 import Link from "next/link";
@@ -17,8 +17,6 @@ export default async function HomePage() {
 
       <main className="flow-root flex-1">
         <Hero />
-
-        <Categories />
 
         <section className="mx-4 my-10 md:mx-10">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">

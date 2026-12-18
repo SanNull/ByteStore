@@ -1,15 +1,29 @@
+
 import type { ICompra } from "../models/ICompra";
 import { db } from "~/server/db";
 
 export function CompraCrud() {
   async function addCompra(compra: Omit<ICompra, "finalizada">) {
     try {
-      const criado = await db.compra.create({
-        data:{
-        idComprador: compra.idUsuario,
-        idJogo: compra.idJogo
-      }
+      const criado = await db.compra.upsert({
+        where: {
+          idComprador_idJogo: {
+            idComprador: compra.idUsuario,
+            idJogo: compra.idJogo,
+          },
+        },
+        update: {},
+        create: {
+          idComprador: compra.idUsuario,
+          idJogo: compra.idJogo,
+          finalizada: false,
+        },
       });
+
+      if (criado.finalizada) {
+        throw new Error("Este jogo já foi comprado.");
+      }
+
       return criado;
     } catch (e) {
       throw new Error(String(e));
@@ -19,25 +33,32 @@ export function CompraCrud() {
   async function finalizarCompra(compra: Omit<ICompra, "finalizada">) {
     const jogoComprado = await db.compra.update({
       where: {
-         idComprador: compra.idUsuario, idJogo: compra.idJogo 
+        idComprador_idJogo: {
+          idComprador: compra.idUsuario,
+          idJogo: compra.idJogo,
+        },
       },
       data: {
-        finalizada: true
-      }
-    })
+        finalizada: true,
+      },
+    });
+
     return jogoComprado;
   }
 
   async function cancelarCompra(compra: Omit<ICompra, "finalizada">) {
     try {
-      const compraCancelada = await db.compra.delete( { where: {
-        idComprador: compra.idUsuario, idJogo: compra.idJogo
-      }})
-      if (compraCancelada) {
-        return compraCancelada;
-      }
+      const compraCancelada = await db.compra.deleteMany({
+        where: {
+          idComprador: compra.idUsuario,
+          idJogo: compra.idJogo,
+          finalizada: false,
+        },
+      });
+
+      return compraCancelada;
     } catch (e) {
-      throw Error("Erro ao remover item:  " + e);
+      throw new Error("Erro ao remover item: " + e);
     }
   }
 
@@ -45,44 +66,70 @@ export function CompraCrud() {
     try {
       const resultado = await db.compra.findUnique({
         where: {
-          idComprador: dados.idUsuario, idJogo: dados.idJogo ,
+          idComprador_idJogo: {
+            idComprador: dados.idUsuario,
+            idJogo: dados.idJogo,
+          },
         },
       });
 
       if (resultado == null) {
         return null;
       }
-      let compra: ICompra = {
+
+      const compra: ICompra = {
         idUsuario: resultado.idComprador,
         idJogo: resultado.idJogo,
         finalizada: resultado.finalizada,
       };
+
       return compra;
     } catch (e) {
-      throw new Error("Não foi encontrar a compra: " + e);
+      throw new Error("Não foi possível encontrar a compra: " + e);
     }
   }
 
-  async function getCompras(idUsuario: string, finalizadas: boolean = false) {
+  async function getCompras(
+    idUsuario: string,
+    finalizadas: boolean = false
+  ) {
     try {
       const compras = await db.compra.findMany({
         where: {
           idComprador: idUsuario,
+          finalizada: finalizadas,
         },
       });
 
-      return compras.map((c: any) => {
-        var compra: ICompra = {
-          idUsuario: c.idComprador,
-          idJogo: c.idJogo,
-          finalizada: c.finalizada,
-        };
-        return compra;
-      });
+      return compras.map((c): ICompra => ({
+        idUsuario: c.idComprador,
+        idJogo: c.idJogo,
+        finalizada: c.finalizada,
+      }));
     } catch (e) {
-      console.log("Error " + e);
+      throw new Error("Erro ao buscar compras: " + e);
     }
   }
 
-  return { addCompra, getCompra, getCompras, cancelarCompra, finalizarCompra };
+  // Finaliza todos os jogos pendentes do usuário de uma só vez.
+  async function finalizarCarrinho(idUsuario: string) {
+    return db.compra.updateMany({
+      where: {
+        idComprador: idUsuario,
+        finalizada: false,
+      },
+      data: {
+        finalizada: true,
+      },
+    });
+  }
+
+  return {
+    addCompra,
+    getCompra,
+    getCompras,
+    cancelarCompra,
+    finalizarCompra,
+    finalizarCarrinho,
+  };
 }

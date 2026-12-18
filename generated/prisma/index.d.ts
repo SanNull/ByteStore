@@ -10632,15 +10632,16 @@ export namespace Prisma {
   }
 
   export type CompraWhereUniqueInput = Prisma.AtLeast<{
-    idComprador?: string
+    idComprador_idJogo?: CompraIdCompradorIdJogoCompoundUniqueInput
     AND?: CompraWhereInput | CompraWhereInput[]
     OR?: CompraWhereInput[]
     NOT?: CompraWhereInput | CompraWhereInput[]
+    idComprador?: StringFilter<"Compra"> | string
     idJogo?: IntFilter<"Compra"> | number
     finalizada?: BoolFilter<"Compra"> | boolean
     jogo?: XOR<JogoScalarRelationFilter, JogoWhereInput>
     usuario?: XOR<UserScalarRelationFilter, UserWhereInput>
-  }, "idComprador">
+  }, "idComprador_idJogo">
 
   export type CompraOrderByWithAggregationInput = {
     idComprador?: SortOrder
@@ -11588,6 +11589,11 @@ export namespace Prisma {
   export type UserScalarRelationFilter = {
     is?: UserWhereInput
     isNot?: UserWhereInput
+  }
+
+  export type CompraIdCompradorIdJogoCompoundUniqueInput = {
+    idComprador: string
+    idJogo: number
   }
 
   export type CompraCountOrderByAggregateInput = {
