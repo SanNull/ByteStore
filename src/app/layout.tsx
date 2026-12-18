@@ -5,8 +5,8 @@ import { Geist } from "next/font/google";
 import { AuthProvider } from "~/components/authProvider";
 
 export const metadata: Metadata = {
-  title: "{ByteStore}",
-  description: "tudo no precinho pae",
+  title: "ByteStore",
+  description: "Redescubra os clássicos que marcaram gerações e explore novos universos dos videogames.",
   icons: [{ rel: "icon", url: "/favicon.ico" }],
 };
 
