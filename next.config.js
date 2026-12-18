@@ -26,6 +26,14 @@ const config = {
       },
       {
         protocol: "https",
+        hostname: "i.imgur.com"
+      },
+      {
+        protocol: "https",
+        hostname: "upload.wikimedia.org"
+      },  
+       {
+        protocol: "https",
         hostname: "upload.wikimedia.org"
       },
     ]
