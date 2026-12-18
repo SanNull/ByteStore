@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -89,7 +90,7 @@ export default function LandingPage() {
           </h1>
 
           <p className="text-byte-muted mt-6 text-lg">
-            Dos clássicos que marcaram gerações aos jogos da atualidade.
+            Redescubra os clássicos que marcaram gerações e reviva a história dos videogames.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
@@ -112,7 +113,7 @@ export default function LandingPage() {
         <div className="order-1 flex justify-center md:order-2">
           <Image
             src="https://upload.wikimedia.org/wikipedia/pt/0/03/Super_Mario_Bros._box.png?utm_source=pt.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled"
-            alt="Comerciante de Resident Evil 4"
+            alt="Capa do jogo Super Mario Bros."
             width={800}
             height={1000}
             className="h-[36vh] w-auto max-w-full object-contain sm:h-[45vh] md:h-[74vh]"
@@ -129,7 +130,7 @@ export default function LandingPage() {
         <p className="text-byte-muted mt-6 text-lg leading-relaxed">
           A ByteStore é uma loja de jogos desenvolvida para reunir diferentes
           gerações de jogadores. Nossa proposta é oferecer um espaço onde você
-          possa descobrir novos títulos e reencontrar jogos que fizeram parte da
+          possa descobrir clássicos e reencontrar jogos que fizeram parte da
           história dos videogames.
         </p>
       </section>
@@ -154,12 +155,12 @@ export default function LandingPage() {
 
           <div className="border-byte-border bg-byte-bg rounded-md border p-6">
             <h3 className="text-byte-blue font-mono text-xl font-bold">
-              Jogos modernos
+              Nostalgia gamer
             </h3>
 
             <p className="text-byte-muted mt-4">
-              Explore novos mundos, histórias e experiências em jogos de
-              diferentes gêneros.
+              Reviva aventuras inesquecíveis e redescubra os jogos que
+              marcaram a sua infância e diferentes épocas dos videogames.
             </p>
           </div>
 

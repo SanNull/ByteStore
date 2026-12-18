@@ -1,5 +1,6 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+ // This is your Prisma schema file,
+ // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 generator client {
     provider = "prisma-client-js"
@@ -31,8 +32,8 @@ model Categoria {
     jogos CategoriaEmJogos[]
 }
 
-model CategoriaEmJogos{
-  idJogo  Int 
+model CategoriaEmJogos {
+  idJogo Int
   idCategoria Int
   jogo Jogo @relation(fields: [idJogo], references: [id])
   categoria Categoria @relation(fields: [idCategoria], references: [id])
@@ -40,11 +41,14 @@ model CategoriaEmJogos{
 }
 
 model Compra {
-  idComprador String @id
+  idComprador String
   idJogo Int
   finalizada Boolean @default(false)
   jogo Jogo @relation(fields: [idJogo], references: [id])
   usuario User @relation(fields: [idComprador], references: [id])
+
+  // Permite que um usuário compre vários jogos sem duplicar o mesmo jogo.
+  @@id([idComprador, idJogo])
 }
 
 // Necessary for Next auth
@@ -84,7 +88,7 @@ model User {
     accounts      Account[]
     sessions      Session[]
     compras       Compra[]
-    createdAt DateTime @default(now()) 
+    createdAt DateTime @default(now())
     admin Boolean @default(false)
 }
 

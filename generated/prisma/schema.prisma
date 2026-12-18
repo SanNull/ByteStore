@@ -41,11 +41,14 @@ model CategoriaEmJogos {
 }
 
 model Compra {
-  idComprador String  @id
+  idComprador String
   idJogo      Int
   finalizada  Boolean @default(false)
   jogo        Jogo    @relation(fields: [idJogo], references: [id])
   usuario     User    @relation(fields: [idComprador], references: [id])
+
+  // Permite que um usuário compre vários jogos sem duplicar o mesmo jogo.
+  @@id([idComprador, idJogo])
 }
 
 // Necessary for Next auth
