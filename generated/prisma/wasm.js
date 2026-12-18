@@ -185,7 +185,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "/home/joaom/projetos/Struct-Projeto-Trainee/generated/prisma",
+      "value": "/home/sat/Desktop/Projetos 2026/Struct-Projeto-Trainee/generated/prisma",
       "fromEnvVar": null
     },
     "config": {
@@ -199,11 +199,12 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/home/joaom/projetos/Struct-Projeto-Trainee/prisma/schema.prisma",
+    "sourceFilePath": "/home/sat/Desktop/Projetos 2026/Struct-Projeto-Trainee/prisma/schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
-    "rootEnvPath": null
+    "rootEnvPath": null,
+    "schemaEnvPath": "../../.env"
   },
   "relativePath": "../../prisma",
   "clientVersion": "6.19.3",
@@ -212,7 +213,6 @@ const config = {
     "db"
   ],
   "activeProvider": "sqlite",
-  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {
