@@ -55,6 +55,15 @@ export default function Navbar() {
             </span>
           </button>
 
+          {session?.user?.admin && (
+            <Link
+              href="/admin"
+              className="bg-byte-orange text-byte-bg rounded-md px-5 py-2 font-bold transition hover:bg-orange-300"
+            >
+              ⚙️ Admin
+            </Link>
+          )}
+
           {status === "loading" ? (
             <span className="text-byte-muted text-sm">Carregando...</span>
           ) : session ? (
