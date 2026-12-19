@@ -24,5 +24,6 @@ A aplicação possui as seguintes páginas:
 - Baixe o arquivo `.zip`
 - Extraia os componentes do arquivo
 - Abra o VsCode junto com a pasta extraída
+- Adiciona a pasta o arquvo client secret da Google e o nomeie como `clientsecret.json`
 - Rode `npm install`
 - Rode `npm run dev`
