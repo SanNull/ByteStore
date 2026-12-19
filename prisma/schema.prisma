@@ -35,7 +35,7 @@ model Categoria {
 model CategoriaEmJogos {
   idJogo Int
   idCategoria Int
-  jogo Jogo @relation(fields: [idJogo], references: [id])
+  jogo Jogo @relation(fields: [idJogo], references: [id], onDelete: Cascade)
   categoria Categoria @relation(fields: [idCategoria], references: [id])
   @@id([idJogo, idCategoria])
 }

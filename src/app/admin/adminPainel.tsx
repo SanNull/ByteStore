@@ -1,14 +1,53 @@
-"use client";
+"use client"
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
-import { jogos } from "../../data/jogos";
 import { useState } from "react";
 import type { IJogo } from "../../models/IJogo";
 
-export default function AdminPage() {
-  const [listaJogos, setListaJogos] = useState<IJogo[]>(jogos);
+
+export default function AdminPage({jogos, tamanhoJogos, callback}: {jogos: IJogo[], tamanhoJogos: number, callback: any}) {
 
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
+
+  
+  const addNovoJogo = (event: any) => {
+                event.preventDefault();
+
+                const dados = new FormData(event.currentTarget);
+                const getTexto = (campo: string): string => {
+                  const valor = dados.get(campo);
+
+                  return typeof valor === "string" ? valor : "";
+                };
+                const novoJogo: Omit<IJogo, "id"> = {
+
+                  titulo: getTexto("titulo").trim(),
+
+                  descricao: getTexto("descricao"),
+
+                  imagemLink: getTexto("imagemLink"),
+
+                  preco: Number(getTexto("preco")),
+
+                  categorias: getTexto("categorias")
+                    .split(",")
+                    .map((c) => c.trim())
+                    .filter(Boolean),
+                };
+
+                if (jogoEditando != null){
+                  callback.updateJogo(novoJogo, jogoEditando.id)
+                }
+                else {
+                  callback.addJogo(novoJogo)
+                }
+                setMostrarFormulario(false);
+                setJogoEditando(null);
+                
+              }
+  const removerJogo = (id: number) => {
+    callback.removeJogo(id)
+  }
 
   const [jogoEditando, setJogoEditando] = useState<IJogo | null>(null);
   return (
@@ -24,7 +63,7 @@ export default function AdminPage() {
           <p className="text-slate-400">Jogos cadastrados</p>
 
           <p className="mt-2 text-4xl font-bold text-indigo-400">
-            {listaJogos.length}
+            {tamanhoJogos}
           </p>
         </div>
 
@@ -46,47 +85,7 @@ export default function AdminPage() {
             <form
               key={jogoEditando?.id ?? "novo"}
               className="mb-8 space-y-4 rounded-xl border border-slate-800 bg-slate-900 p-6"
-              onSubmit={(event) => {
-                event.preventDefault();
-
-                const dados = new FormData(event.currentTarget);
-                const getTexto = (campo: string): string => {
-                  const valor = dados.get(campo);
-
-                  return typeof valor === "string" ? valor : "";
-                };
-                const novoJogo: IJogo = {
-                  id:
-                    jogoEditando?.id ??
-                    Math.max(0, ...listaJogos.map((j) => j.id)) + 1,
-
-                  titulo: getTexto("titulo").trim(),
-
-                  descricao: getTexto("descricao"),
-
-                  imagemLink: getTexto("imagemLink"),
-
-                  preco: Number(getTexto("preco")),
-
-                  categorias: getTexto("categorias")
-                    .split(",")
-                    .map((c) => c.trim())
-                    .filter(Boolean),
-                };
-
-                if (jogoEditando) {
-                  setListaJogos(
-                    listaJogos.map((j) =>
-                      j.id === novoJogo.id ? novoJogo : j,
-                    ),
-                  );
-                } else {
-                  setListaJogos([...listaJogos, novoJogo]);
-                }
-
-                setMostrarFormulario(false);
-                setJogoEditando(null);
-              }}
+              onSubmit={addNovoJogo}
             >
               <h2 className="text-2xl font-bold">
                 {jogoEditando ? "Editar jogo" : "Cadastrar jogo"}
@@ -182,7 +181,7 @@ export default function AdminPage() {
               </thead>
 
               <tbody>
-                {listaJogos.map((jogo) => (
+                {jogos.map((jogo) => (
                   <tr key={jogo.id} className="border-t border-slate-800">
                     <td className="p-4">{jogo.id}</td>
 
@@ -211,11 +210,7 @@ export default function AdminPage() {
                         <button
                           onClick={() => {
                             if (window.confirm("Deseja excluir este jogo?")) {
-                              setListaJogos(
-                                listaJogos.filter(
-                                  (item) => item.id !== jogo.id,
-                                ),
-                              );
+                              removerJogo(jogo.id)
                             }
                           }}
                           className="cursor-pointer rounded-lg bg-red-600 px-4 py-2 hover:bg-red-500"
@@ -236,3 +231,4 @@ export default function AdminPage() {
     </div>
   );
 }
+
